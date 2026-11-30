@@ -24,7 +24,7 @@ class UsuarioController
 
         $usuario = UsuarioDAO::getByEmail($email);
 
-        if (!$usuario || !password_verify($password, $usuario->getPassword())) {
+        if (!$usuario || $password !== $usuario->getPassword()) {
             $error = "Email o contraseña incorrectos.";
             $view = "views/login.php";
             include_once 'views/main.php';
@@ -60,7 +60,7 @@ class UsuarioController
         $nuevoUsuario = new Usuario();
         $nuevoUsuario->setNombre($nombre)
             ->setEmail($email)
-            ->setPassword(password_hash($password, PASSWORD_BCRYPT))
+            ->setPassword($password)
             ->setTelefono($telefono)
             ->setDireccion($direccion)
             ->setRol('usuario');

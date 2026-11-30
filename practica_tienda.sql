@@ -321,59 +321,59 @@ INSERT INTO categorias (nombre, descripcion) VALUES
 
 -- HAMBURGUESAS (categoria 1)
 INSERT INTO productos (categoria_id,nombre,descripcion,precio,imagen) VALUES
-(1,'Formentor VZ','La insignia de la casa. Brioche negro, salsa cobre BBQ, ternera, cheddar curado, bacon crujiente y cebolla caramelizada.',15.90,'formentor-vz.jpg'),
-(1,'Born','Una propuesta eléctrica y vegetal con pan de espelta, hummus de remolacha, burger de lentejas y quinoa, aguacate, rúcula, tomate y germinados.',14.90,'born.jpg'),
-(1,'León Cup','La esencia de una clásica gourmet: brioche, mayonesa suave, ternera, emmental, lechuga, tomate, pepinillo y ketchup.',13.90,'leon-cup.jpg'),
-(1,'Ateca','Potencia y sabor con pan de patata, mostaza antigua, ternera, provolone, pimientos asados y cebolla crujiente.',15.50,'ateca.jpg'),
-(1,'Tavascan','Una combinación intensa de pan negro de carbón, alioli de trufa, ternera, brie, champiñones salteados, cebolla caramelizada y rúcula.',16.90,'tavascan.jpg'),
-(1,'Terramar','Pan rústico de semillas, chimichurri, ternera, gouda, chorizo ibérico, piquillo y cebolla roja.',16.50,'terramar.jpg'),
-(1,'Raval','Brioche, sriracha-mayo, pollo crujiente, cheddar, iceberg, pepinillo y cebolla morada encurtida.',14.90,'raval.jpg'),
-(1,'Tindaya','Pan de sésamo, teriyaki, ternera, piña a la plancha, queso americano, cebolla crujiente y col lombarda.',15.90,'tindaya.jpg'),
-(1,'DarkRebel','Una bestia de pan negro, BBQ picante, doble ternera, doble cheddar, bacon crujiente, jalapeños y cebolla crujiente.',17.90,'darkrebel.jpg'),
-(1,'Urban Rebel','Brioche, mayonesa de lima, pulled pork, coleslaw, pepinillo y cheddar.',15.50,'urban-rebel.jpg'),
-(1,'VZ5 Turbo','Una explosión de cinco quesos: brioche, salsa cremosa de queso, ternera, cheddar, emmental, brie, gouda, azul y cebolla caramelizada.',17.50,'vz5-turbo.jpg'),
-(1,'Cupra Racing','Pan de patata, salsa picante cobre, ternera, pepper jack, bacon, huevo frito y aros de cebolla.',16.90,'cupra-racing.jpg'),
-(1,'Leon Sportstourer','Una hamburguesa para compartir: brioche, salsa especial de la casa, triple ternera, triple cheddar, lechuga, tomate, pepinillo y cebolla fresca.',19.90,'leon-sportstourer.jpg'),
-(1,'Formentor e-Hybrid','Una combinación equilibrada de pan integral, salsa de yogur y hierbas, carne mixta de ternera y setas, queso de cabra, tomate seco y espinacas baby.',15.90,'formentor-e-hybrid.jpg');
+(1,'Formentor VZ','La insignia de la casa. Brioche negro, salsa cobre BBQ, ternera, cheddar curado, bacon crujiente y cebolla caramelizada.',15.90,'img/carta/formentor-vz.webp'),
+(1,'Born','Una propuesta eléctrica y vegetal con pan de espelta, hummus de remolacha, burger de lentejas y quinoa, aguacate, rúcula, tomate y germinados.',14.90,'img/carta/born.webp'),
+(1,'León Cup','La esencia de una clásica gourmet: brioche, mayonesa suave, ternera, emmental, lechuga, tomate, pepinillo y ketchup.',13.90,'img/carta/leon-cup.webp'),
+(1,'Ateca','Potencia y sabor con pan de patata, mostaza antigua, ternera, provolone, pimientos asados y cebolla crujiente.',15.50,'img/carta/ateca.webp'),
+(1,'Tavascan','Una combinación intensa de pan negro de carbón, alioli de trufa, ternera, brie, champiñones salteados, cebolla caramelizada y rúcula.',16.90,'img/carta/tavascan.webp'),
+(1,'Terramar','Pan rústico de semillas, chimichurri, ternera, gouda, chorizo ibérico, piquillo y cebolla roja.',16.50,'img/carta/terramar.webp'),
+(1,'Raval','Brioche, sriracha-mayo, pollo crujiente, cheddar, iceberg, pepinillo y cebolla morada encurtida.',14.90,'img/carta/raval.webp'),
+(1,'Tindaya','Pan de sésamo, teriyaki, ternera, piña a la plancha, queso americano, cebolla crujiente y col lombarda.',15.90,'img/carta/tindaya.webp'),
+(1,'DarkRebel','Una bestia de pan negro, BBQ picante, doble ternera, doble cheddar, bacon crujiente, jalapeños y cebolla crujiente.',17.90,'img/carta/darkrebel.webp'),
+(1,'Urban Rebel','Brioche, mayonesa de lima, pulled pork, coleslaw, pepinillo y cheddar.',15.50,'img/carta/urban-rebel.webp'),
+(1,'VZ5 Turbo','Una explosión de cinco quesos: brioche, salsa cremosa de queso, ternera, cheddar, emmental, brie, gouda, azul y cebolla caramelizada.',17.50,'img/carta/vz5-turbo.webp'),
+(1,'Cupra Racing','Pan de patata, salsa picante cobre, ternera, pepper jack, bacon, huevo frito y aros de cebolla.',16.90,'img/carta/cupra-racing.webp'),
+(1,'Leon Sportstourer','Una hamburguesa para compartir: brioche, salsa especial de la casa, triple ternera, triple cheddar, lechuga, tomate, pepinillo y cebolla fresca.',19.90,'img/carta/leon-sportstourer.webp'),
+(1,'Formentor e-Hybrid','Una combinación equilibrada de pan integral, salsa de yogur y hierbas, carne mixta de ternera y setas, queso de cabra, tomate seco y espinacas baby.',15.90,'img/carta/formentor-e-hybrid.webp');
 
 -- COMPLEMENTOS (categoria 2)
 INSERT INTO productos (categoria_id,nombre,descripcion,precio,imagen) VALUES
-(2,'Clásicas Pit Stop','Patatas fritas finas con un toque de sal.',3.90,'clasicas-pit-stop.jpg'),
-(2,'Gran Turismo','Patatas gajo con piel y mezcla de especias.',4.50,'gran-turismo.jpg'),
-(2,'Turbo Cheese','Patatas fritas cubiertas de cheddar fundido y bacon crujiente.',6.90,'turbo-cheese.jpg'),
-(2,'Cobre Edition','Patatas fritas con salsa cobre BBQ y cebolla crujiente.',6.50,'cobre-edition.jpg'),
-(2,'Boniato Eléctrico','Boniato frito acompañado de alioli suave.',6.50,'boniato-electrico.jpg'),
-(2,'Escudo Cupra Bites','Bocaditos de queso rebozado con mermelada de pimiento.',8.50,'escudo-cupra-bites.jpg'),
-(2,'Aros de Cobre','Aros de cebolla con un delicioso glaseado cobre.',7.00,'aros-de-cobre.jpg'),
-(2,'Nuggets Hexágono','Nuggets de pollo crujientes con tres salsas.',8.50,'nuggets-hexagono.jpg'),
-(2,'Pit Wings','Alitas de pollo con salsa cobre BBQ o salsa picante cobre.',9.90,'pit-wings.jpg'),
-(2,'Born Salad','Ensalada fresca de aguacate, frutos secos y vinagreta de cítricos.',8.90,'born-salad.jpg');
+(2,'Clásicas Pit Stop','Patatas fritas finas con un toque de sal.',3.90,'img/carta/clasicas-pit-stop.webp'),
+(2,'Gran Turismo','Patatas gajo con piel y mezcla de especias.',4.50,'img/carta/gran-turismo.webp'),
+(2,'Turbo Cheese','Patatas fritas cubiertas de cheddar fundido y bacon crujiente.',6.90,'img/carta/turbo-cheese.webp'),
+(2,'Cobre Edition','Patatas fritas con salsa cobre BBQ y cebolla crujiente.',6.50,'img/carta/cobre-edition.webp'),
+(2,'Boniato Eléctrico','Boniato frito acompañado de alioli suave.',6.50,'img/carta/boniato-electrico.webp'),
+(2,'Escudo Cupra Bites','Bocaditos de queso rebozado con mermelada de pimiento.',8.50,'img/carta/escudo-cupra-bites.webp'),
+(2,'Aros de Cobre','Aros de cebolla con un delicioso glaseado cobre.',7.00,'img/carta/aros-de-cobre.webp'),
+(2,'Nuggets Hexágono','Nuggets de pollo crujientes con tres salsas.',8.50,'img/carta/nuggets-hexagono.webp'),
+(2,'Pit Wings','Alitas de pollo con salsa cobre BBQ o salsa picante cobre.',9.90,'img/carta/pit-wings.webp'),
+(2,'Born Salad','Ensalada fresca de aguacate, frutos secos y vinagreta de cítricos.',8.90,'img/carta/born-salad.webp');
 
 -- POSTRES (categoria 3)
 INSERT INTO productos (categoria_id,nombre,descripcion,precio,imagen) VALUES
-(3,'Tarta Formentor','Tarta de queso con base de galleta y coulis de frutos rojos.',6.50,'tarta-formentor.jpg'),
-(3,'Brownie Cobre','Brownie de chocolate acompañado de caramelo salado.',5.90,'brownie-cobre.jpg'),
-(3,'Helado Born','Dos bolas de helado a elegir entre vainilla, chocolate y fresa.',5.50,'helado-born.jpg'),
-(3,'Churros Turbo','Churros tradicionales acompañados de chocolate negro para mojar.',5.90,'churros-turbo.jpg'),
-(3,'Cheesecake Tavascan','Cheesecake en vasito con crumble y arándanos.',6.50,'cheesecake-tavascan.jpg'),
-(3,'Sundae VZ','Helado de vainilla, nata montada, sirope de chocolate y barquillo.',5.90,'sundae-vz.jpg'),
-(3,'Tarta Terramar','Tarta de zanahoria con frosting de queso.',6.50,'tarta-terramar.jpg');
+(3,'Tarta Formentor','Tarta de queso con base de galleta y coulis de frutos rojos.',6.50,'img/carta/tarta-formentor.webp'),
+(3,'Brownie Cobre','Brownie de chocolate acompañado de caramelo salado.',5.90,'img/carta/brownie-cobre.webp'),
+(3,'Helado Born','Dos bolas de helado a elegir entre vainilla, chocolate y fresa.',5.50,'img/carta/helado-born.webp'),
+(3,'Churros Turbo','Churros tradicionales acompañados de chocolate negro para mojar.',5.90,'img/carta/churros-turbo.webp'),
+(3,'Cheesecake Tavascan','Cheesecake en vasito con crumble y arándanos.',6.50,'img/carta/cheesecake-tavascan.webp'),
+(3,'Sundae VZ','Helado de vainilla, nata montada, sirope de chocolate y barquillo.',5.90,'img/carta/sundae-vz.webp'),
+(3,'Tarta Terramar','Tarta de zanahoria con frosting de queso.',6.50,'img/carta/tarta-terramar.webp');
 
 -- BEBIDAS (categoria 4)
 INSERT INTO productos (categoria_id,nombre,descripcion,precio,imagen) VALUES
-(4,'Coca Cola','Refresco Coca Cola.',2.90,'coca-cola.jpg'),
-(4,'Coca Cola Zero','Refresco Coca Cola sin azúcar.',2.90,'coca-cola-zero.jpg'),
-(4,'Fanta Limón','Refresco Fanta de limón.',2.90,'fanta-limon.jpg'),
-(4,'Fanta Naranja','Refresco Fanta de naranja.',2.90,'fanta-naranja.jpg'),
-(4,'Nestea Melocotón','Té frío sabor melocotón.',3.00,'nestea-melocoton.jpg'),
-(4,'Vichy Catalán','Agua mineral con gas.',3.20,'vichy-catalan.jpg'),
-(4,'Font Vella','Agua mineral natural.',2.50,'font-vella.jpg'),
-(4,'Estrella Damm','Cerveza Estrella Damm.',3.50,'estrella-damm.jpg'),
-(4,'Mahou 5 Estrellas','Cerveza Mahou.',3.50,'mahou-5-estrellas.jpg'),
-(4,'San Miguel','Cerveza San Miguel.',3.50,'san-miguel.jpg'),
-(4,'Estrella Galicia','Cerveza Estrella Galicia.',3.80,'estrella-galicia.jpg'),
-(4,'Guinness','Cerveza negra Guinness.',4.50,'guinness.jpg'),
-(4,'Damm Negra','Cerveza negra Damm.',4.00,'damm-negra.jpg');
+(4,'Coca Cola','Refresco Coca Cola.',2.90,'img/carta/coca-cola.webp'),
+(4,'Coca Cola Zero','Refresco Coca Cola sin azúcar.',2.90,'img/carta/coca-cola-zero.webp'),
+(4,'Fanta Limón','Refresco Fanta de limón.',2.90,'img/carta/fanta-limon.webp'),
+(4,'Fanta Naranja','Refresco Fanta de naranja.',2.90,'img/carta/fanta-naranja.webp'),
+(4,'Nestea Melocotón','Té frío sabor melocotón.',3.00,'img/carta/nestea-melocoton.webp'),
+(4,'Vichy Catalán','Agua mineral con gas.',3.20,'img/carta/vichy-catalan.webp'),
+(4,'Font Vella','Agua mineral natural.',2.50,'img/carta/font-vella.webp'),
+(4,'Estrella Damm','Cerveza Estrella Damm.',3.50,'img/carta/estrella-damm.webp'),
+(4,'Mahou 5 Estrellas','Cerveza Mahou.',3.50,'img/carta/mahou-5-estrellas.webp'),
+(4,'San Miguel','Cerveza San Miguel.',3.50,'img/carta/san-miguel.webp'),
+(4,'Estrella Galicia','Cerveza Estrella Galicia.',3.80,'img/carta/estrella-galicia.webp'),
+(4,'Guinness','Cerveza negra Guinness.',4.50,'img/carta/guinness.webp'),
+(4,'Damm Negra','Cerveza negra Damm.',4.00,'img/carta/damm-negra.webp');
 
 -- =========================================================
 -- 12. DATOS: INGREDIENTES (sin duplicados)
@@ -759,11 +759,11 @@ INSERT INTO ofertas (nombre,descripcion,tipo,valor,activa) VALUES
 -- =========================================================
 
 INSERT INTO usuarios (nombre,email,password,telefono,direccion,rol) VALUES
-('Administrador','admin@cupra.test','CAMBIAR_POR_HASH_BCRYPT','600000001','Barcelona','admin'),
-('Juan García','juan@cupra.test','CAMBIAR_POR_HASH_BCRYPT','600000002','Barcelona','usuario'),
-('María López','maria@cupra.test','CAMBIAR_POR_HASH_BCRYPT','600000003','Barcelona','usuario'),
-('Carlos Martín','carlos@cupra.test','CAMBIAR_POR_HASH_BCRYPT','600000004','Barcelona','usuario'),
-('Ana Sánchez','ana@cupra.test','CAMBIAR_POR_HASH_BCRYPT','600000005','Barcelona','usuario');
+('Administrador','admin@cupra.test','admin12345','600000001','Barcelona','admin'),
+('Juan García','juan@cupra.test','juan12345','600000002','Barcelona','usuario'),
+('María López','maria@cupra.test','maria12345','600000003','Barcelona','usuario'),
+('Carlos Martín','carlos@cupra.test','carlos12345','600000004','Barcelona','usuario'),
+('Ana Sánchez','ana@cupra.test','ana12345','600000005','Barcelona','usuario');
 
 -- =========================================================
 -- COMPROBACION: nº de ingredientes por hamburguesa

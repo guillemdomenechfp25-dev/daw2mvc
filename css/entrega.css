@@ -222,5 +222,16 @@
 
 .entrega-boton-continuar:hover {
     background-image: linear-gradient(47deg, rgb(211, 214, 217) 0%, rgb(211, 214, 217) 100%);
-    color: rgb(14, 14, 16);
+}
+
+
+/*MADE WITH IA*/
+.entrega-input:-webkit-autofill,
+.entrega-input:-webkit-autofill:hover,
+.entrega-input:-webkit-autofill:focus,
+.entrega-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px rgb(14, 15, 19) inset !important;
+    -webkit-text-fill-color: rgb(250, 250, 250) !important;
+    caret-color: rgb(250, 250, 250);
+    transition: background-color 5000s ease-in-out 0s;
 }

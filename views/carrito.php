@@ -99,7 +99,7 @@
                                 </div>
                             </div>
 
-                            <!-- Total por producto y Papelera -->
+                            <!-- Total por producto -->
                             <div class="col-2 d-flex justify-content-center carrito-resumen-total">
                                 <span class="fw-bold">
                                     <?= number_format($totalProducto, 2, ',', '.') ?> €
@@ -163,10 +163,19 @@
                             FINALIZAR COMPRA
                         </a>
                     <?php else: ?>
-                        <button type="button" class="carrito-boton-finalizar border-0 w-100" data-bs-toggle="modal"
-                            data-bs-target="#modalLoginRequerido">
+                        <button type="button" id="btnFinalizarSinCuenta" class="carrito-boton-finalizar border-0 w-100">
                             FINALIZAR COMPRA
                         </button>
+
+                        <?php $hayError = !empty($_SESSION['error_login_carrito']);
+                        unset($_SESSION['error_login_carrito']); ?>
+                        <p id="avisoCuenta" class="text-danger text-center small mt-3 mb-0 <?= $hayError ? '' : 'd-none' ?>">
+                            Tienes que tener una cuenta iniciada para continuar.
+                            <a href="index.php?controller=usuario&action=login&redirect=entrega"
+                                class="text-danger fw-bold text-decoration-underline">
+                                Iniciar sesión
+                            </a>
+                        </p>
                     <?php endif; ?>
                 </div>
             </div>
@@ -175,52 +184,18 @@
         <!-- Si el carrito esta vacio o se vacia -->
         <div class="text-center py-5">
             <p class="carrito-vacio-texto">El carrito está vacío.</p>
-            <a href="index.php?controller=carta&action=index" class="btn btn-outline-light">Volver a la carta</a>
+            <a href="index.php?controller=carta&action=index" class="btn btn-volver-carta">Volver a la
+                carta</a>
         </div>
-    <?php endif; ?>
-
-    <!-- MODAL: CUENTA REQUERIDA PARA FINALIZAR COMPRA -->
-    <?php if (!isset($_SESSION['usuario'])): ?>
-        <div class="modal fade" id="modalLoginRequerido" tabindex="-1" aria-labelledby="modalLoginLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content bg-dark text-white border border-secondary">
-                    <div class="modal-header border-secondary">
-                        <h5 class="modal-title text-uppercase fw-bold" id="modalLoginLabel">Inicia sesión para continuar
-                        </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                            aria-label="Cerrar"></button>
-                    </div>
-                    <div class="modal-body py-4 text-center">
-                        <p class="mb-2">Para poder tramitar la entrega y el pago de tu pedido necesitas tener una cuenta.
-                        </p>
-                        <p class="small text-secondary mb-0">No te preocupes, <strong>los productos de tu carrito se
-                                mantendrán guardados</strong>.</p>
-                    </div>
-                    <div class="modal-footer border-secondary justify-content-center gap-3">
-                        <a href="index.php?controller=usuario&action=login&redirect=entrega"
-                            class="btn btn-light fw-bold text-uppercase px-4">
-                            Iniciar Sesión
-                        </a>
-                        <a href="index.php?controller=usuario&action=registro&redirect=entrega"
-                            class="btn btn-outline-light fw-bold text-uppercase px-4">
-                            Registrarse
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <?php if (!empty($_SESSION['error_login_carrito'])): ?>
-            <?php unset($_SESSION['error_login_carrito']); ?>
-            <script>
-                document.addEventListener("DOMContentLoaded", () => {
-                    const modalEl = document.getElementById("modalLoginRequerido");
-                    if (modalEl && typeof bootstrap !== "undefined") {
-                        new bootstrap.Modal(modalEl).show();
-                    }
-                });
-            </script>
-        <?php endif; ?>
     <?php endif; ?>
 
 </section>
+
+<script>
+    const btnSinCuenta = document.getElementById("btnFinalizarSinCuenta");
+    if (btnSinCuenta) {
+        btnSinCuenta.addEventListener("click", () => {
+            document.getElementById("avisoCuenta").classList.remove("d-none");
+        });
+    }
+</script>

@@ -64,13 +64,8 @@ $totalInicial = $subtotal + $gastosEnvioInicial;
                             <span class="entrega-radio-visual"></span>
                             <div>
                                 <div class="entrega-icono-circulo">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.6">
-                                        <path d="M1 3h15v13H1z" />
-                                        <path d="M16 8h4l3 3v5h-7V8z" />
-                                        <circle cx="5.5" cy="18.5" r="2.5" />
-                                        <circle cx="18.5" cy="18.5" r="2.5" />
-                                    </svg>
+                                    <img src="img/carrito/icono entrega a domicilio.svg" alt="A domicilio" width="22"
+                                        height="22">
                                 </div>
                                 <div class="text-uppercase fw-bold small mb-1">A domicilio</div>
                                 <div class="entrega-tipo-desc">Recibe tu pedido en la dirección indicada.</div>
@@ -84,15 +79,10 @@ $totalInicial = $subtotal + $gastosEnvioInicial;
                             <span class="entrega-radio-visual"></span>
                             <div>
                                 <div class="entrega-icono-circulo">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.6">
-                                        <path d="M3 9l1.5-5h15L21 9" />
-                                        <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
-                                        <path d="M5 12v8h14v-8" />
-                                        <path d="M10 20v-5h4v5" />
-                                    </svg>
+                                    <img src="img/carrito/icono recogida al local.svg" alt="Comer en el local"
+                                        width="22" height="22">
                                 </div>
-                                <div class="text-uppercase fw-bold small mb-1">Recogida en local</div>
+                                <div class="text-uppercase fw-bold small mb-1">Comer en el local</div>
                                 <div class="entrega-tipo-desc">En el restaurante CUPRAEATS.</div>
                             </div>
                         </label>

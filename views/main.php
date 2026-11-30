@@ -10,8 +10,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 
-<body>
-    <header>
+<body class="d-flex flex-column min-vh-100">
+    <header class="position-fixed top-0 start-0 w-100">
         <nav class="navbar py-2">
             <div class="container-fluid header-container">
                 <div class="row w-100 align-items-center m-0">
@@ -27,11 +27,29 @@
                             <a href="index.php?controller=carta&action=index" class="nav-link nav-item p-0">Carta</a>
                             <a href="#" class="nav-link nav-item p-0">Nosotros</a>
                             <a href="#" class="nav-link nav-item p-0">Contacto</a>
+                            <?php if (($_SESSION['usuario']['rol'] ?? '') === 'admin'): ?>
+                                <a href="index.php?controller=admin&action=index"
+                                    class="nav-link nav-item p-0 fw-bold nav-admin">Admin</a>
+                            <?php endif; ?>
                         </div>
 
+                        <?php
+                        $cantidadCarrito = 0;
+                        if (!empty($_SESSION['carrito'])) {
+                            foreach ($_SESSION['carrito'] as $item) {
+                                $cantidadCarrito += (int) $item['cantidad'];
+                            }
+                        }
+                        ?>
                         <div class="d-flex align-items-center gap-3 ms-2">
-                            <a href="index.php?controller=carrito&action=index" class="icon-link">
+                            <a href="index.php?controller=carrito&action=index" class="icon-link position-relative">
                                 <img src="img/global/icono carrito.svg" alt="Carrito" height="30">
+                                <?php if ($cantidadCarrito > 0): ?>
+                                    <span
+                                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill p-0 text-center carrito-contador">
+                                        <?= $cantidadCarrito ?>
+                                    </span>
+                                <?php endif; ?>
                             </a>
                             <a href="index.php?controller=usuario&action=perfil" class="icon-link" title="Mi perfil">
                                 <img src="img/global/icono perfil.svg" alt="Perfil" height="30">
@@ -43,12 +61,12 @@
         </nav>
     </header>
 
-    <main>
+    <main class="flex-grow-1">
         <?php include_once $view; ?>
     </main>
 
     <?php if (!in_array($view ?? '', ['views/login.php', 'views/registro.php'])): ?>
-        <footer class="py-4 footer-class">
+        <footer class="py-4 fs-6 text-white footer-class">
             <div class="container-fluid header-container">
                 <div class="row justify-content-center mt-3">
                     <div class="col-auto d-flex justify-content-center align-items-center gap-4">
@@ -67,18 +85,18 @@
                     </div>
                 </div>
 
-                <div class="row justify-content-center footer-links mt-3">
+                <div class="row justify-content-center mt-3">
                     <div class="col-auto d-flex align-items-center">
                         <a href="index.php?controller=carta&action=index"
                             class="nav-item text-decoration-none px-3">Menú</a>
-                        <span class="separador">|</span>
+                        <span>|</span>
                         <a href="#" class="nav-item text-decoration-none px-3">Contacto</a>
-                        <span class="separador">|</span>
+                        <span>|</span>
                         <a href="#" class="nav-item text-decoration-none px-3">Información Legal</a>
                     </div>
                 </div>
 
-                <div class="row justify-content-center mt-3 mb-3 footer-derechos">
+                <div class="row justify-content-center mt-3 mb-3">
                     <div class="col-12 text-center">
                         <p class="m-0">&copy; 2026 CUPRAEATS. Todos los derechos reservados.</p>
                     </div>

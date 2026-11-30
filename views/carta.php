@@ -9,8 +9,8 @@
             <p class="subtitulo-carta">Descubre la ingeniería gastronómica de CUPRA</p>
         </div>
 
-        <!-- 1. BOTONERA DE FILTROS (SIEMPRE VISIBLE) -->
-        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+        <!-- 1. FILTROS -->
+        <div class="d-flex justify-content-center gap-2 mb-5">
             <a href="index.php?controller=carta&action=index"
                 class="btn-filtro <?= !isset($_GET['categoria']) ? 'activo' : '' ?>">
                 TODO
