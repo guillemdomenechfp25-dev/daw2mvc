@@ -27,10 +27,6 @@
                             <a href="index.php?controller=carta&action=index" class="nav-link nav-item p-0">Carta</a>
                             <a href="#" class="nav-link nav-item p-0">Nosotros</a>
                             <a href="#" class="nav-link nav-item p-0">Contacto</a>
-                            <?php if (($_SESSION['usuario']['rol'] ?? '') === 'admin'): ?>
-                                <a href="index.php?controller=admin&action=index"
-                                    class="nav-link nav-item p-0 fw-bold nav-admin">Admin</a>
-                            <?php endif; ?>
                         </div>
 
                         <?php
@@ -40,6 +36,8 @@
                                 $cantidadCarrito += (int) $item['cantidad'];
                             }
                         }
+                        $usuarioSesion = $_SESSION['usuario'] ?? null;
+                        $esAdmin = ($usuarioSesion['rol'] ?? '') === 'admin';
                         ?>
                         <div class="d-flex align-items-center gap-3 ms-2">
                             <a href="index.php?controller=carrito&action=index" class="icon-link position-relative">
@@ -51,9 +49,48 @@
                                     </span>
                                 <?php endif; ?>
                             </a>
-                            <a href="index.php?controller=usuario&action=perfil" class="icon-link" title="Mi perfil">
-                                <img src="img/global/icono perfil.svg" alt="Perfil" height="30">
-                            </a>
+
+                            <?php if ($usuarioSesion): ?>
+                                <div class="dropdown">
+                                    <button
+                                        class="btn p-0 border-0 bg-transparent d-flex align-items-center gap-2 dropdown-toggle user-dropdown-btn <?= $esAdmin ? 'nav-admin fw-bold' : 'text-white' ?>"
+                                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <img src="img/global/icono perfil.svg" alt="Perfil" height="30">
+                                        <span><?= htmlspecialchars($usuarioSesion['nombre']) ?></span>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu mt-2">
+                                        <li>
+                                            <a class="dropdown-item"
+                                                href="index.php?controller=usuario&action=perfil">Perfil</a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                                href="index.php?controller=usuario&action=perfil#pedidos">Mis pedidos</a>
+                                        </li>
+                                        <?php if ($esAdmin): ?>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item fw-bold nav-admin"
+                                                    href="index.php?controller=admin&action=index">Panel de administrador</a>
+                                            </li>
+                                        <?php endif; ?>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item text-danger"
+                                                href="index.php?controller=usuario&action=logout">Cerrar sesión</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            <?php else: ?>
+                                <a href="index.php?controller=usuario&action=login" class="icon-link"
+                                    title="Iniciar sesión">
+                                    <img src="img/global/icono perfil.svg" alt="Perfil" height="30">
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

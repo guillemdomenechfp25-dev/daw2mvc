@@ -73,3 +73,31 @@ body {
 .nav-admin {
     color: rgb(196, 150, 120) !important;
 }
+
+/*USER*/
+.user-dropdown-btn {
+    font-size: 0.95rem;
+    box-shadow: none !important;
+}
+
+.user-dropdown-menu {
+    background-color: #121215;
+    border: 1px solid rgba(196, 150, 120, 0.35);
+    min-width: 210px;
+}
+
+.user-dropdown-menu .dropdown-item {
+    color: #ffffff;
+    font-size: 0.9rem;
+    padding: 0.55rem 1rem;
+}
+
+.user-dropdown-menu .dropdown-item:hover,
+.user-dropdown-menu .dropdown-item:focus {
+    background-color: rgba(196, 150, 120, 0.15);
+    color: rgb(196, 150, 120);
+}
+
+.user-dropdown-menu .dropdown-divider {
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
