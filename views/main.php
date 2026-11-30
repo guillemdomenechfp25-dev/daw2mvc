@@ -39,7 +39,7 @@
                         $usuarioSesion = $_SESSION['usuario'] ?? null;
                         $esAdmin = ($usuarioSesion['rol'] ?? '') === 'admin';
                         ?>
-                        <div class="d-flex align-items-center gap-3 ms-2">
+                        <div class="d-flex align-items-center gap-4 ms-2">
                             <a href="index.php?controller=carrito&action=index" class="icon-link position-relative">
                                 <img src="img/global/icono carrito.svg" alt="Carrito" height="30">
                                 <?php if ($cantidadCarrito > 0): ?>

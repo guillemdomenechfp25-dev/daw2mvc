@@ -250,4 +250,69 @@ class ProductoDAO
         return $productos;
     }
 
+    public static function crearJson($data)
+    {
+        $con = DataBase::connect();
+        $sql = "INSERT INTO productos (categoria_id, nombre, descripcion, precio, imagen, destacado, activo)
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $con->prepare($sql);
+
+        $catId = (int) $data['categoria_id'];
+        $nombre = trim($data['nombre']);
+        $desc = trim($data['descripcion'] ?? '');
+        $precio = (float) $data['precio'];
+        $imagen = trim($data['imagen'] ?? 'img/carta/formentor-vz.webp');
+        $destacado = !empty($data['destacado']) ? 1 : 0;
+        $activo = isset($data['activo']) ? (int) $data['activo'] : 1;
+
+        $stmt->bind_param("issdsii", $catId, $nombre, $desc, $precio, $imagen, $destacado, $activo);
+        $ok = $stmt->execute();
+        $nuevoId = $con->insert_id;
+
+        $stmt->close();
+        $con->close();
+
+        return $ok ? $nuevoId : false;
+    }
+
+    public static function actualizarJson($id, $data)
+    {
+        $con = DataBase::connect();
+        $sql = "UPDATE productos
+                SET categoria_id = ?, nombre = ?, descripcion = ?, precio = ?, imagen = ?, destacado = ?, activo = ?
+                WHERE id = ?";
+        $stmt = $con->prepare($sql);
+
+        $catId = (int) $data['categoria_id'];
+        $nombre = trim($data['nombre']);
+        $desc = trim($data['descripcion'] ?? '');
+        $precio = (float) $data['precio'];
+        $imagen = trim($data['imagen'] ?? '');
+        $destacado = !empty($data['destacado']) ? 1 : 0;
+        $activo = isset($data['activo']) ? (int) $data['activo'] : 1;
+        $id = (int) $id;
+
+        $stmt->bind_param("issdsiii", $catId, $nombre, $desc, $precio, $imagen, $destacado, $activo, $id);
+        $ok = $stmt->execute();
+
+        $stmt->close();
+        $con->close();
+
+        return $ok;
+    }
+
+    public static function eliminarJson($id)
+    {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("DELETE FROM productos WHERE id = ?");
+        $id = (int) $id;
+        $stmt->bind_param("i", $id);
+        $ok = $stmt->execute();
+
+        $stmt->close();
+        $con->close();
+
+        return $ok;
+    }
+
 }
