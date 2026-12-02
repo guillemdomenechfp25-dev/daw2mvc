@@ -91,11 +91,13 @@
                             <!-- Selector de Cantidad (- 1 +) -->
                             <div class="col-2 d-flex justify-content-center">
                                 <div class="d-flex align-items-center border rounded px-2 py-1 gap-2 carrito-resumen-cantidad">
-                                    <span class="carrito-simbolo-menos">-</span>
+                                    <a href="index.php?controller=carrito&action=cantidad&id=<?= urlencode($id) ?>&op=restar"
+                                        class="text-decoration-none carrito-simbolo-menos">-</a>
                                     <span>
                                         <?= $item['cantidad'] ?>
                                     </span>
-                                    <span class="carrito-simbolo-mas">+</span>
+                                    <a href="index.php?controller=carrito&action=cantidad&id=<?= urlencode($id) ?>&op=sumar"
+                                        class="text-decoration-none carrito-simbolo-mas">+</a>
                                 </div>
                             </div>
 

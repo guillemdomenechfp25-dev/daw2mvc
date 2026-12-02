@@ -9,7 +9,6 @@ class Producto
     protected $precio;
     protected $imagen;
     protected $activo;
-    protected $destacado;
 
     public function __construct(
         $categoria_id = null,
@@ -17,8 +16,7 @@ class Producto
         $descripcion = null,
         $precio = null,
         $imagen = null,
-        $activo = 1,
-        $destacado = 0
+        $activo = 1
     ) {
         if ($categoria_id !== null) {
             $this->categoria_id = $categoria_id;
@@ -37,9 +35,6 @@ class Producto
         }
         if ($activo !== null) {
             $this->activo = $activo;
-        }
-        if ($destacado !== null) {
-            $this->destacado = $destacado;
         }
     }
 
@@ -71,10 +66,6 @@ class Producto
     public function getActivo()
     {
         return $this->activo;
-    }
-    public function getDestacado()
-    {
-        return $this->destacado;
     }
 
     // --- SETTERS ---
@@ -111,11 +102,6 @@ class Producto
     public function setActivo($activo)
     {
         $this->activo = $activo;
-        return $this;
-    }
-    public function setDestacado($destacado)
-    {
-        $this->destacado = $destacado;
         return $this;
     }
 }

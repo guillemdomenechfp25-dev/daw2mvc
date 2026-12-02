@@ -59,7 +59,6 @@ CREATE TABLE productos (
     precio DECIMAL(10,2) NOT NULL,
     imagen VARCHAR(255),
     activo BOOLEAN NOT NULL DEFAULT TRUE,
-    destacado BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (categoria_id) REFERENCES categorias(id),
     CHECK (precio >= 0)
 );
@@ -73,7 +72,7 @@ CREATE TABLE ingredientes (
     nombre VARCHAR(100) NOT NULL UNIQUE,
     precio_extra DECIMAL(10,2) NOT NULL DEFAULT 0,
     unidad VARCHAR(30) NOT NULL DEFAULT 'unidad',
-    activo BOOLEAN NOT NULL DEFAULT TRUE,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
     CHECK (precio_extra >= 0)
 );
 

@@ -149,3 +149,68 @@
 .admin-modal .modal-footer {
     border-color: rgba(255, 255, 255, 0.1);
 }
+
+.btn-disabled-wrap {
+    display: inline-block;
+    cursor: not-allowed;
+}
+
+.btn-disabled-wrap .btn:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* Sección de productos desactivados */
+.admin-card-inactive {
+    background-color: #0e0e11;
+    border: 1px dashed rgba(196, 150, 120, 0.25);
+    border-radius: 10px;
+}
+
+.admin-card-inactive tbody tr {
+    opacity: 0.72;
+    transition: opacity 0.2s ease;
+}
+
+.admin-card-inactive tbody tr:hover {
+    opacity: 1;
+}
+
+/* Tarjetas KPI Resumen */
+.kpi-card {
+    background-color: #121215;
+    border: 1px solid rgba(196, 150, 120, 0.25);
+    border-radius: 10px;
+    padding: 1.4rem;
+    height: 100%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.kpi-card:hover {
+    border-color: rgb(196, 150, 120);
+    transform: translateY(-2px);
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.kpi-card-highlight {
+    border-color: rgba(196, 150, 120, 0.6);
+    background: linear-gradient(145deg, #161412 0%, #121215 100%);
+}
+
+.kpi-card-highlight .kpi-value {
+    color: rgb(196, 150, 120);
+}

@@ -182,69 +182,34 @@
         </div>
 
         <div class="destacados-grid">
-            <article class="product-card">
-                <div class="card-img-wrapper">
-                    <img src="img/home/banner.png" alt="CUPRA Classic" class="product-img">
-                </div>
-                <div class="card-glass-content">
-                    <div class="product-info">
-                        <h3 class="product-name">CUPRA CLASSIC</h3>
-                        <span class="product-price">12,90 €</span>
+            <?php foreach ($productos as $prod): ?>
+                <article class="product-card">
+                    <div class="card-img-wrapper">
+                        <img src="<?= htmlspecialchars($prod->getImagen()) ?>"
+                            alt="<?= htmlspecialchars($prod->getNombre()) ?>" class="product-img">
                     </div>
-                    <div class="card-actions">
-                        <button class="btn-add">AÑADIR AL CARRITO</button>
-                        <button class="btn-edit" title="Personalizar / Editar">&#9881;</button>
+                    <div class="card-glass-content">
+                        <div class="product-info">
+                            <h3 class="product-name"><?= htmlspecialchars($prod->getNombre()) ?></h3>
+                            <span class="product-price"><?= number_format((float) $prod->getPrecio(), 2, ',', '.') ?>
+                                €</span>
+                        </div>
+                        <div class="card-actions">
+                            <form action="index.php?controller=carrito&action=agregar" method="POST"
+                                class="flex-grow-1 d-flex">
+                                <input type="hidden" name="producto_id" value="<?= $prod->getId() ?>">
+                                <input type="hidden" name="cantidad" value="1">
+                                <button type="submit" class="btn-add w-100">AÑADIR AL CARRITO</button>
+                            </form>
+                            <?php if (in_array((int) $prod->getId(), $idsPersonalizables ?? [])): ?>
+                                <a href="index.php?controller=carrito&action=personalizar&id=<?= $prod->getId() ?>"
+                                    class="btn-edit text-decoration-none d-flex align-items-center justify-content-center"
+                                    title="Personalizar / Editar">&#9881;</a>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="card-img-wrapper">
-                    <img src="img/home/banner.png" alt="Nitro BBQ" class="product-img">
-                </div>
-                <div class="card-glass-content">
-                    <div class="product-info">
-                        <h3 class="product-name">NITRO BBQ</h3>
-                        <span class="product-price">14,90 €</span>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn-add">AÑADIR AL CARRITO</button>
-                        <button class="btn-edit" title="Personalizar / Editar">&#9881;</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="card-img-wrapper">
-                    <img src="img/home/banner.png" alt="Loaded Fries" class="product-img">
-                </div>
-                <div class="card-glass-content">
-                    <div class="product-info">
-                        <h3 class="product-name">LOADED FRIES</h3>
-                        <span class="product-price">8,90 €</span>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn-add">AÑADIR AL CARRITO</button>
-                        <button class="btn-edit" title="Personalizar / Editar">&#9881;</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <div class="card-img-wrapper">
-                    <img src="img/home/banner.png" alt="Combo CUPRA" class="product-img">
-                </div>
-                <div class="card-glass-content">
-                    <div class="product-info">
-                        <h3 class="product-name">COMBO CUPRA</h3>
-                        <span class="product-price">16,90 €</span>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn-add">AÑADIR AL CARRITO</button>
-                        <button class="btn-edit" title="Personalizar / Editar">&#9881;</button>
-                    </div>
-                </div>
-            </article>
+                </article>
+            <?php endforeach; ?>
         </div>
     </section>
 
@@ -282,7 +247,7 @@
                         </div>
                     </div>
                     <div>
-                        <a href="index.php?controller=producto&action=carta" class="btn-experiencia">
+                        <a href="index.php?controller=carta&action=index" class="btn-experiencia">
                             HAZ TU PEDIDO AHORA
                         </a>
                     </div>

@@ -25,8 +25,7 @@
                         <div class="d-flex gap-4">
                             <a href="index.php?controller=home&action=index" class="nav-link nav-item p-0">Inicio</a>
                             <a href="index.php?controller=carta&action=index" class="nav-link nav-item p-0">Carta</a>
-                            <a href="#" class="nav-link nav-item p-0">Nosotros</a>
-                            <a href="#" class="nav-link nav-item p-0">Contacto</a>
+                            <a href="#" class="nav-link nav-item p-0">Ofertas</a>
                         </div>
 
                         <?php

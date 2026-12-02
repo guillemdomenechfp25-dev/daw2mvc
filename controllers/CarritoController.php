@@ -289,8 +289,23 @@ class CarritoController
         include_once 'views/main.php';
     }
 
-    public function actualizarCantidad()
+    public function cantidad()
     {
+        $clave = $_GET['id'] ?? '';
+        $op = $_GET['op'] ?? '';
 
+        if ($clave !== '' && isset($_SESSION['carrito'][$clave])) {
+            if ($op === 'sumar') {
+                $_SESSION['carrito'][$clave]['cantidad']++;
+            } elseif ($op === 'restar') {
+                $_SESSION['carrito'][$clave]['cantidad']--;
+                if ($_SESSION['carrito'][$clave]['cantidad'] <= 0) {
+                    unset($_SESSION['carrito'][$clave]);
+                }
+            }
+        }
+
+        header("Location: index.php?controller=carrito&action=index");
+        exit;
     }
 }

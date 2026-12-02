@@ -10,7 +10,7 @@
                     Panel de <span class="admin-accent">Administrador</span>
                 </h1>
                 <p class="text-white-50 small m-0 mt-1">
-                    Gestión integral de productos, pedidos y usuarios de CUPRAEATS
+                    Gestión integral de productos, ingredientes, pedidos y usuarios de CUPRAEATS
                 </p>
             </div>
             <div id="admin-alert" class="alert py-2 px-3 m-0 d-none" role="alert"></div>
@@ -19,9 +19,21 @@
         <!-- Pestañas -->
         <ul class="nav admin-tabs gap-2 mb-4" id="adminTabs" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="tab-productos" data-bs-toggle="tab"
-                    data-bs-target="#panel-productos" type="button" role="tab">
+                <button class="nav-link active" id="tab-resumen" data-bs-toggle="tab" data-bs-target="#panel-resumen"
+                    type="button" role="tab">
+                    Resumen
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-productos" data-bs-toggle="tab" data-bs-target="#panel-productos"
+                    type="button" role="tab">
                     Productos <span class="badge bg-dark text-white ms-1" id="count-productos">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-ingredientes" data-bs-toggle="tab" data-bs-target="#panel-ingredientes"
+                    type="button" role="tab">
+                    Ingredientes <span class="badge bg-dark text-white ms-1" id="count-ingredientes">0</span>
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -40,15 +52,51 @@
 
         <div class="tab-content">
 
+            <!-- ================= PESTAÑA RESUMEN ================= -->
+            <div class="tab-pane fade show active" id="panel-resumen" role="tabpanel">
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="kpi-card kpi-card-highlight">
+                            <div class="kpi-label">Ingresos totales</div>
+                            <div class="kpi-value" id="kpi-ingresos">0,00 €</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Pedidos entregados</div>
+                            <div class="kpi-value" id="kpi-pedidos">0</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Productos</div>
+                            <div class="kpi-value" id="kpi-productos">0</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-6">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Ingredientes</div>
+                            <div class="kpi-value" id="kpi-ingredientes">0</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-6">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Usuarios</div>
+                            <div class="kpi-value" id="kpi-usuarios">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- ================= PESTAÑA PRODUCTOS ================= -->
-            <div class="tab-pane fade show active" id="panel-productos" role="tabpanel">
+            <div class="tab-pane fade" id="panel-productos" role="tabpanel">
                 <div class="admin-card p-3 p-md-4">
                     <div class="row g-2 align-items-center mb-3">
-                        <div class="col-12 col-md-4">
+                        <div class="col-12 col-md-5">
                             <input type="text" id="filtro-prod-texto" class="form-control admin-input"
                                 placeholder="Buscar por ID o nombre...">
                         </div>
-                        <div class="col-6 col-md-3">
+                        <div class="col-12 col-md-4">
                             <select id="filtro-prod-categoria" class="form-select admin-select">
                                 <option value="">Todas las categorías</option>
                                 <?php if (!empty($categorias)): ?>
@@ -56,13 +104,6 @@
                                         <option value="<?= $cat->getId() ?>"><?= htmlspecialchars($cat->getNombre()) ?></option>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
-                            </select>
-                        </div>
-                        <div class="col-6 col-md-2">
-                            <select id="filtro-prod-destacado" class="form-select admin-select">
-                                <option value="">Todos</option>
-                                <option value="1">Destacados</option>
-                                <option value="0">No destacados</option>
                             </select>
                         </div>
                         <div class="col-12 col-md-3 text-md-end">
@@ -86,11 +127,122 @@
                                     </th>
                                     <th class="sortable" data-tabla="productos" data-campo="precio">Precio <span
                                             class="sort-indicator"></span></th>
-                                    <th>Destacado</th>
                                     <th class="text-end">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody-productos"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Subsección: Productos desactivados -->
+                <div class="admin-card-inactive p-3 p-md-4 mt-4 d-none" id="bloque-productos-inactivos">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold text-uppercase m-0 text-white-50">
+                                Productos <span class="admin-accent">Desactivados</span>
+                                <span class="badge bg-dark text-white ms-1" id="count-productos-inactivos">0</span>
+                            </h2>
+                            <p class="text-white-50 small m-0 mt-1">
+                                Ocultos en la carta pública. Puedes volver a activarlos en cualquier momento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover admin-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-tabla="productosInactivos" data-campo="id">ID <span
+                                            class="sort-indicator">▲</span></th>
+                                    <th>Imagen</th>
+                                    <th class="sortable" data-tabla="productosInactivos" data-campo="nombre">Nombre
+                                        <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-tabla="productosInactivos" data-campo="categoria_id">
+                                        Categoría
+                                        <span class="sort-indicator"></span>
+                                    </th>
+                                    <th class="sortable" data-tabla="productosInactivos" data-campo="precio">Precio
+                                        <span class="sort-indicator"></span></th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-productos-inactivos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PESTAÑA INGREDIENTES ================= -->
+            <div class="tab-pane fade" id="panel-ingredientes" role="tabpanel">
+                <div class="admin-card p-3 p-md-4">
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-12 col-md-8">
+                            <input type="text" id="filtro-ing-texto" class="form-control admin-input"
+                                placeholder="Buscar ingrediente por ID, nombre o unidad...">
+                        </div>
+                        <div class="col-12 col-md-4 text-md-end">
+                            <button type="button" class="btn btn-cupra w-100 w-md-auto" id="btn-nuevo-ingrediente">
+                                + Nuevo ingrediente
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover admin-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-tabla="ingredientes" data-campo="id">ID <span
+                                            class="sort-indicator">▲</span></th>
+                                    <th class="sortable" data-tabla="ingredientes" data-campo="nombre">Nombre <span
+                                            class="sort-indicator"></span></th>
+                                    <th class="sortable" data-tabla="ingredientes" data-campo="precio_extra">Precio
+                                        extra
+                                        <span class="sort-indicator"></span>
+                                    </th>
+                                    <th class="sortable" data-tabla="ingredientes" data-campo="unidad">Unidad <span
+                                            class="sort-indicator"></span></th>
+                                    <th>En productos activos</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-ingredientes"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Subsección: Ingredientes desactivados -->
+                <div class="admin-card-inactive p-3 p-md-4 mt-4 d-none" id="bloque-ingredientes-inactivos">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold text-uppercase m-0 text-white-50">
+                                Ingredientes <span class="admin-accent">Desactivados</span>
+                                <span class="badge bg-dark text-white ms-1" id="count-ingredientes-inactivos">0</span>
+                            </h2>
+                            <p class="text-white-50 small m-0 mt-1">
+                                No disponibles como extras. Puedes volver a activarlos cuando quieras.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover admin-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-tabla="ingredientesInactivos" data-campo="id">ID <span
+                                            class="sort-indicator">▲</span></th>
+                                    <th class="sortable" data-tabla="ingredientesInactivos" data-campo="nombre">Nombre
+                                        <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-tabla="ingredientesInactivos" data-campo="precio_extra">
+                                        Precio extra
+                                        <span class="sort-indicator"></span>
+                                    </th>
+                                    <th class="sortable" data-tabla="ingredientesInactivos" data-campo="unidad">Unidad
+                                        <span class="sort-indicator"></span></th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-ingredientes-inactivos"></tbody>
                         </table>
                     </div>
                 </div>
@@ -240,13 +392,46 @@
                         <input type="text" id="prod-imagen" class="form-control admin-input"
                             placeholder="img/carta/nombre.webp">
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-2">
                         <label class="form-label small text-white-50">Descripción</label>
                         <textarea id="prod-descripcion" class="form-control admin-input" rows="3"></textarea>
                     </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="prod-destacado">
-                        <label class="form-check-label" for="prod-destacado">Mostrar en productos destacados</label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-cupra">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MODAL INGREDIENTE ================= -->
+<div class="modal fade" id="modalIngrediente" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content admin-modal">
+            <form id="formIngrediente">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modalIngredienteTitulo">Nuevo ingrediente</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="ing-id">
+                    <div class="mb-3">
+                        <label class="form-label small text-white-50">Nombre</label>
+                        <input type="text" id="ing-nombre" class="form-control admin-input" required>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small text-white-50">Precio extra (€)</label>
+                            <input type="number" step="0.01" min="0" id="ing-precio" class="form-control admin-input"
+                                required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small text-white-50">Unidad</label>
+                            <input type="text" id="ing-unidad" class="form-control admin-input"
+                                placeholder="unidad, loncha, ración..." required>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

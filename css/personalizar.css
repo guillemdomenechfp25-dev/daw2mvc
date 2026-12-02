@@ -7,6 +7,7 @@
     color: #f4f4f4;
     min-height: 85vh;
     padding-bottom: 3rem;
+    padding-top: 100px !important;
 }
 
 /* Botón volver */
