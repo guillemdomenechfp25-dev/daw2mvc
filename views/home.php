@@ -58,7 +58,7 @@
                     <h3>03. RECIBE O RECOGE</h3>
                     <p class="mb-3 mb-md-4">En la puerta de tu casa en tiempo récord o listo para
                         recoger sin colas.</p>
-                    <a href="index.php?controller=ofertas&action=index" class="boton-s1">Pedir Ahora</a>
+                    <a href="index.php?controller=carrito&action=index" class="boton-s1">Pedir Ahora</a>
                 </div>
             </div>
 
