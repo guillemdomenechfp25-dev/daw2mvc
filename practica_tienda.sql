@@ -59,6 +59,7 @@ CREATE TABLE productos (
     precio DECIMAL(10,2) NOT NULL,
     imagen VARCHAR(255),
     activo BOOLEAN NOT NULL DEFAULT TRUE,
+    personalizable BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (categoria_id) REFERENCES categorias(id),
     CHECK (precio >= 0)
 );
@@ -374,6 +375,9 @@ INSERT INTO productos (categoria_id,nombre,descripcion,precio,imagen) VALUES
 (4,'Estrella Galicia','Cerveza Estrella Galicia.',3.80,'img/carta/estrella-galicia.webp'),
 (4,'Guinness','Cerveza negra Guinness.',4.50,'img/carta/guinness.webp'),
 (4,'Damm Negra','Cerveza negra Damm.',4.00,'img/carta/damm-negra.webp');
+
+-- Las hamburguesas son personalizables por defecto
+UPDATE productos SET personalizable = TRUE WHERE categoria_id = 1;
 
 -- =========================================================
 -- 12. DATOS: INGREDIENTES (sin duplicados)

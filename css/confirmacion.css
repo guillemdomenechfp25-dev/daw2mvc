@@ -1,3 +1,4 @@
+/* Espacio superior e inferior de la página de confirmación */
 .confirmacion-section {
     padding-top: 100px !important;
     padding-bottom: 90px !important;
@@ -5,16 +6,18 @@
     color: rgb(250, 250, 250);
 }
 
-/* TITULO + LINEA TEMPORAL (igual que carrito, entrega y pago) */
+/* TÍTULO PRINCIPAL */
 .confirmacion-titulo {
     color: rgb(250, 250, 250);
     font-size: 40px;
 }
 
+/* TEXTO DE LA BARRA DE PROGRESO (1 Carrito - 2 Entrega - 3 Pago - 4 Confirmación) */
 .confirmacion-progreso-texto {
     font-size: 16px;
 }
 
+/* CÍRCULO DEL PASO ACTUAL (Paso 4) */
 .confirmacion-redonda-online {
     width: 28px;
     height: 28px;
@@ -29,12 +32,14 @@
     color: rgb(196, 150, 120);
 }
 
+/* LÍNEA ENTRE PASOS */
 .confirmacion-linea {
     width: 30px;
     height: 1px;
     background-color: rgba(255, 255, 255, 0.2);
 }
 
+/* CÍRCULO DE PASOS ANTERIORES */
 .confirmacion-redonda-offline {
     width: 28px;
     height: 28px;
@@ -47,7 +52,7 @@
     color: rgb(250, 250, 250);
 }
 
-/* BLOQUE CENTRAL CHECK + MENSAJE */
+/* BLOQUE CENTRAL CON EL TICK DE CONFIRMADO */
 .confirmacion-hero {
     padding-top: 2.5rem;
     padding-bottom: 3.5rem;
@@ -78,6 +83,7 @@
     color: rgb(200, 200, 200);
 }
 
+/* BOTÓN VOLVER A LA CARTA */
 .confirmacion-boton-carta {
     display: inline-flex;
     align-items: center;
@@ -102,6 +108,7 @@
     color: rgb(196, 150, 120);
 }
 
+/* ENLACE AL HISTORIAL DE PEDIDOS */
 .confirmacion-link-pedidos {
     font-size: 13px;
     color: rgb(196, 150, 120);
@@ -116,7 +123,7 @@
     text-decoration: underline;
 }
 
-/* TARJETAS INFERIORES DE INFO */
+/* REJILLA DE LAS 3 TARJETAS INFERIORES */
 .confirmacion-info-grid {
     max-width: 820px;
 }
@@ -149,4 +156,38 @@
     font-size: 14px;
     font-weight: 600;
     color: rgb(250, 250, 250);
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 767px, cubre 430x932) ==================== */
+@media (max-width: 767.98px) {
+    /* Ajustamos el espacio superior e inferior en pantalla móvil */
+    .confirmacion-section {
+        padding-top: 80px !important;
+        padding-bottom: 50px !important;
+    }
+
+    /* Título principal más proporcionado para 430px */
+    .confirmacion-titulo {
+        font-size: 30px;
+    }
+
+    /* Acortamos las líneas entre bolitas para que quepa todo sin salirse por los lados */
+    .confirmacion-linea {
+        width: 18px;
+    }
+
+    /* Reducimos un poco el espacio vertical alrededor del círculo de check */
+    .confirmacion-hero {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .confirmacion-check-circulo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .confirmacion-estado-titulo {
+        font-size: 24px;
+    }
 }

@@ -3,7 +3,7 @@
 <section class="admin-section">
     <div class="container-fluid header-container">
 
-        <!-- Cabecera -->
+        <!-- Cabecera del panel -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1 class="h2 fw-bold text-uppercase admin-title m-0">
@@ -13,42 +13,43 @@
                     Gestión integral de productos, ofertas, ingredientes, pedidos y usuarios de CUPRAEATS
                 </p>
             </div>
+            <!-- Caja donde aparecen los avisos verdes/rojos al guardar o borrar -->
             <div id="admin-alert" class="alert py-2 px-3 m-0 d-none" role="alert"></div>
         </div>
 
-        <!-- Pestañas -->
-        <ul class="nav admin-tabs gap-2 mb-4" id="adminTabs" role="tablist">
-            <li class="nav-item" role="presentation">
+        <!-- Pestañas: en móvil se deslizan de lado a lado (flex-nowrap overflow-auto) para no ocupar 3 filas -->
+        <ul class="nav admin-tabs flex-nowrap overflow-auto gap-2 mb-4 pb-1" id="adminTabs" role="tablist">
+            <li class="nav-item flex-shrink-0" role="presentation">
                 <button class="nav-link active" id="tab-resumen" data-bs-toggle="tab" data-bs-target="#panel-resumen"
                     type="button" role="tab">
                     Resumen
                 </button>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item flex-shrink-0" role="presentation">
                 <button class="nav-link" id="tab-productos" data-bs-toggle="tab" data-bs-target="#panel-productos"
                     type="button" role="tab">
                     Productos <span class="badge bg-dark text-white ms-1" id="count-productos">0</span>
                 </button>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item flex-shrink-0" role="presentation">
                 <button class="nav-link" id="tab-ofertas" data-bs-toggle="tab" data-bs-target="#panel-ofertas"
                     type="button" role="tab">
                     Ofertas <span class="badge bg-dark text-white ms-1" id="count-menus">0</span>
                 </button>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item flex-shrink-0" role="presentation">
                 <button class="nav-link" id="tab-ingredientes" data-bs-toggle="tab" data-bs-target="#panel-ingredientes"
                     type="button" role="tab">
                     Ingredientes <span class="badge bg-dark text-white ms-1" id="count-ingredientes">0</span>
                 </button>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item flex-shrink-0" role="presentation">
                 <button class="nav-link" id="tab-pedidos" data-bs-toggle="tab" data-bs-target="#panel-pedidos"
                     type="button" role="tab">
                     Pedidos <span class="badge bg-dark text-white ms-1" id="count-pedidos">0</span>
                 </button>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item flex-shrink-0" role="presentation">
                 <button class="nav-link" id="tab-usuarios" data-bs-toggle="tab" data-bs-target="#panel-usuarios"
                     type="button" role="tab">
                     Usuarios <span class="badge bg-dark text-white ms-1" id="count-usuarios">0</span>
@@ -59,6 +60,7 @@
         <div class="tab-content">
 
             <!-- ================= PESTAÑA RESUMEN ================= -->
+            <!-- col-6 en móvil pone 2 tarjetas por fila; col-lg-4 pone 3 por fila en ordenador -->
             <div class="tab-pane fade show active" id="panel-resumen" role="tabpanel">
                 <div class="row g-3">
                     <div class="col-12 col-sm-6 col-lg-4">
@@ -67,25 +69,25 @@
                             <div class="kpi-value" id="kpi-ingresos">0,00 €</div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-6 col-sm-6 col-lg-4">
                         <div class="kpi-card">
                             <div class="kpi-label">Pedidos entregados</div>
                             <div class="kpi-value" id="kpi-pedidos">0</div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-6 col-sm-6 col-lg-4">
                         <div class="kpi-card">
                             <div class="kpi-label">Productos</div>
                             <div class="kpi-value" id="kpi-productos">0</div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-6 col-sm-6 col-lg-4">
                         <div class="kpi-card">
                             <div class="kpi-label">Ofertas</div>
                             <div class="kpi-value" id="kpi-menus">0</div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-6 col-sm-6 col-lg-4">
                         <div class="kpi-card">
                             <div class="kpi-label">Ingredientes</div>
                             <div class="kpi-value" id="kpi-ingredientes">0</div>
@@ -103,6 +105,7 @@
             <!-- ================= PESTAÑA PRODUCTOS ================= -->
             <div class="tab-pane fade" id="panel-productos" role="tabpanel">
                 <div class="admin-card p-3 p-md-4">
+                    <!-- Filtros: col-12 hace que en móvil ocupen todo el ancho, uno debajo de otro -->
                     <div class="row g-2 align-items-center mb-3">
                         <div class="col-12 col-md-5">
                             <input type="text" id="filtro-prod-texto" class="form-control admin-input"
@@ -125,6 +128,7 @@
                         </div>
                     </div>
 
+                    <!-- table-responsive permite deslizar la tabla horizontalmente con el dedo en móvil -->
                     <div class="table-responsive">
                         <table class="table table-hover admin-table mb-0">
                             <thead>
@@ -444,8 +448,9 @@
 </section>
 
 <!-- ================= MODAL PRODUCTO ================= -->
+<!-- modal-dialog-scrollable permite hacer scroll dentro de la ventana emergente si el móvil es bajito -->
 <div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="formProducto">
                 <div class="modal-header">
@@ -458,8 +463,9 @@
                         <label class="form-label small text-white-50">Nombre</label>
                         <input type="text" id="prod-nombre" class="form-control admin-input" required>
                     </div>
+                    <!-- En móvil cada campo ocupa todo el ancho (col-12), en pantallas >=576px van mitad y mitad (col-sm-6) -->
                     <div class="row g-2 mb-3">
-                        <div class="col-6">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label small text-white-50">Categoría</label>
                             <select id="prod-categoria" class="form-select admin-select" required>
                                 <?php if (!empty($categorias)): ?>
@@ -469,7 +475,7 @@
                                 <?php endif; ?>
                             </select>
                         </div>
-                        <div class="col-6">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label small text-white-50">Precio (€)</label>
                             <input type="number" step="0.01" min="0" id="prod-precio" class="form-control admin-input"
                                 required>
@@ -484,6 +490,28 @@
                         <label class="form-label small text-white-50">Descripción</label>
                         <textarea id="prod-descripcion" class="form-control admin-input" rows="3"></textarea>
                     </div>
+
+                    <div class="mb-3" id="prod-personalizable-wrap">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prod-personalizable">
+                            <label class="form-check-label small text-white-50" for="prod-personalizable">
+                                Producto personalizable
+                            </label>
+                        </div>
+                        <div class="form-text text-white-50 small" id="prod-personalizable-ayuda">
+                            Permite al cliente elegir o quitar ingredientes de este producto.
+                        </div>
+                    </div>
+
+                    <div class="mb-2 d-none" id="prod-ingredientes-wrap">
+                        <label class="form-label small text-white-50 d-block">Ingredientes por defecto</label>
+                        <input type="text" id="prod-ingredientes-filtro"
+                            class="form-control admin-input form-control-sm mb-2" placeholder="Filtrar ingredientes...">
+                        <div class="prod-ingredientes-lista" id="prod-ingredientes-lista"></div>
+                        <div class="form-text text-white-50 small mt-1">
+                            Solo se muestran ingredientes activos. Los que marques quedarán asociados al producto.
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -496,7 +524,7 @@
 
 <!-- ================= MODAL OFERTA / MENÚ ================= -->
 <div class="modal fade" id="modalMenu" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="formMenu">
                 <div class="modal-header">
@@ -505,12 +533,13 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="menu-id">
+                    <!-- En móvil nombre y precio van uno debajo de otro (col-12) para que el precio no quede apretado -->
                     <div class="row g-2 mb-3">
-                        <div class="col-8">
+                        <div class="col-12 col-sm-8">
                             <label class="form-label small text-white-50">Nombre de la oferta</label>
                             <input type="text" id="menu-nombre" class="form-control admin-input" required>
                         </div>
-                        <div class="col-4">
+                        <div class="col-12 col-sm-4">
                             <label class="form-label small text-white-50">Precio fijo (€)</label>
                             <input type="number" step="0.01" min="0" id="menu-precio" class="form-control admin-input"
                                 required>
@@ -563,7 +592,7 @@
 
 <!-- ================= MODAL INGREDIENTE ================= -->
 <div class="modal fade" id="modalIngrediente" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="formIngrediente">
                 <div class="modal-header">
@@ -577,12 +606,12 @@
                         <input type="text" id="ing-nombre" class="form-control admin-input" required>
                     </div>
                     <div class="row g-2 mb-2">
-                        <div class="col-6">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label small text-white-50">Precio extra (€)</label>
                             <input type="number" step="0.01" min="0" id="ing-precio" class="form-control admin-input"
                                 required>
                         </div>
-                        <div class="col-6">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label small text-white-50">Unidad</label>
                             <input type="text" id="ing-unidad" class="form-control admin-input"
                                 placeholder="unidad, loncha, ración..." required>
@@ -600,7 +629,7 @@
 
 <!-- ================= MODAL PEDIDO ================= -->
 <div class="modal fade" id="modalPedido" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="formPedido">
                 <div class="modal-header">
@@ -644,7 +673,7 @@
 
 <!-- ================= MODAL USUARIO ================= -->
 <div class="modal fade" id="modalUsuario" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content admin-modal">
             <form id="formUsuario">
                 <div class="modal-header">
@@ -657,12 +686,13 @@
                         <label class="form-label small text-white-50">Nombre completo</label>
                         <input type="text" id="usu-nombre" class="form-control admin-input" required>
                     </div>
+                    <!-- En móvil email y rol van uno encima de otro (col-12) para escribir el correo cómodamente -->
                     <div class="row g-2 mb-3">
-                        <div class="col-7">
+                        <div class="col-12 col-sm-7">
                             <label class="form-label small text-white-50">Email</label>
                             <input type="email" id="usu-email" class="form-control admin-input" required>
                         </div>
-                        <div class="col-5">
+                        <div class="col-12 col-sm-5">
                             <label class="form-label small text-white-50">Rol</label>
                             <select id="usu-rol" class="form-select admin-select">
                                 <option value="usuario">Usuario</option>
@@ -671,11 +701,11 @@
                         </div>
                     </div>
                     <div class="row g-2 mb-3">
-                        <div class="col-6">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label small text-white-50">Contraseña</label>
                             <input type="text" id="usu-password" class="form-control admin-input" required>
                         </div>
-                        <div class="col-6">
+                        <div class="col-12 col-sm-6">
                             <label class="form-label small text-white-50">Teléfono</label>
                             <input type="text" id="usu-telefono" class="form-control admin-input">
                         </div>

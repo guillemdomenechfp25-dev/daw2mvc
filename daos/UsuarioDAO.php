@@ -4,6 +4,46 @@ include_once("models/Usuario.php");
 
 class UsuarioDAO
 {
+    public static function getById($id)
+    {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("SELECT * FROM usuarios WHERE id = ? LIMIT 1");
+        $id = (int) $id;
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $usuario = $result->fetch_object("Usuario");
+
+        $stmt->close();
+        $con->close();
+
+        return $usuario ?: null;
+    }
+
+    public static function actualizarPerfil($id, $nombre, $email, $telefono, $direccion, $password)
+    {
+        $con = DataBase::connect();
+        $sql = "UPDATE usuarios
+                SET nombre = ?, email = ?, telefono = ?, direccion = ?, password = ?
+                WHERE id = ?";
+        $stmt = $con->prepare($sql);
+
+        $nombre = trim($nombre);
+        $email = trim($email);
+        $telefono = trim($telefono);
+        $direccion = trim($direccion);
+        $id = (int) $id;
+
+        $stmt->bind_param("sssssi", $nombre, $email, $telefono, $direccion, $password, $id);
+        $ok = $stmt->execute();
+
+        $stmt->close();
+        $con->close();
+
+        return $ok;
+    }
+
     public static function getByEmail($email)
     {
         $con = DataBase::connect();

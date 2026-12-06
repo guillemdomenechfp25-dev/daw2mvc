@@ -78,8 +78,8 @@ class AdminController
                 if ($metodo === 'GET') {
                     echo json_encode(ProductoDAO::getAllJson());
                 } elseif ($metodo === 'POST') {
-                    $ok = ProductoDAO::crearJson($datos);
-                    echo json_encode(["ok" => $ok]);
+                    $nuevoId = ProductoDAO::crearJson($datos);
+                    echo json_encode(["ok" => $nuevoId !== false, "id" => $nuevoId ?: null]);
                 } elseif ($metodo === 'PUT') {
                     $ok = ProductoDAO::actualizarJson($id, $datos);
                     echo json_encode(["ok" => $ok]);

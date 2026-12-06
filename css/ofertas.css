@@ -1,20 +1,22 @@
+/* Espacio superior e inferior de la página de ofertas */
 .ofertas-section {
     padding-top: 100px;
     padding-bottom: 80px;
 }
 
-.titulo{
+/* Título principal grande en ordenador */
+.titulo {
     color: rgb(250, 250, 250);
     font-size: 60px;
 }
 
-.subtitulo{
-    color: rgb(250, 250, 250, 0.5);
+.subtitulo {
+    color: rgba(250, 250, 250, 0.5);
     max-width: 620px;
     font-size: 16px;
 }
 
-/* Tarjetas de Menú en Ofertas */
+/* Tarjeta oscura de cada menú en Ofertas */
 .menu-offer-card {
     background-color: #121215;
     border: 1px solid rgba(196, 150, 120, 0.25);
@@ -31,10 +33,11 @@
     border-color: rgb(196, 150, 120);
 }
 
-CSS
+/* Caja de la foto superior */
 .menu-offer-img-box {
     background-color: #0b0b0d;
-    height: 230px;
+    height: 240px;
+    flex-shrink: 0;
     overflow: hidden;
     position: relative;
 }
@@ -46,6 +49,7 @@ CSS
     display: block;
 }
 
+/* Precio en color cobre */
 .menu-offer-price-badge {
     color: rgb(196, 150, 120);
     font-weight: 800;
@@ -62,16 +66,17 @@ CSS
     flex-grow: 1;
 }
 
-.titulo-oferta{
+.titulo-oferta {
     font-size: 23px;
     color: rgb(250, 250, 250);
 }
 
-.oferta-descripcion{
+.oferta-descripcion {
     font-size: 14px;
-    color: rgb(250, 250, 250, 0.5);
+    color: rgba(250, 250, 250, 0.5);
 }
 
+/* Lista con ticks de lo que incluye el menú */
 .menu-offer-includes {
     list-style: none;
     padding: 0;
@@ -92,6 +97,7 @@ CSS
     margin-right: 6px;
 }
 
+/* Botón color cobre "Elegir menú" */
 .btn-cupra-menu {
     background-color: rgb(196, 150, 120);
     color: rgb(9, 9, 11);
@@ -176,15 +182,14 @@ CSS
     color: rgb(9, 9, 11);
 }
 
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
     .menu-carta-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
 
-@media (max-width: 575px) {
-    .menu-carta-grid {
-        grid-template-columns: 1fr;
+    /* En móvil/tablet el resumen lateral va debajo, así que quitamos el sticky */
+    .menu-resumen-box {
+        position: static;
     }
 }
 
@@ -201,4 +206,43 @@ CSS
 .menu-resumen-step {
     padding: 0.65rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 575px, cubre 430x932) ==================== */
+@media (max-width: 575.98px) {
+    /* Reducimos el margen superior porque el header en móvil es más bajito */
+    .ofertas-section {
+        padding-top: 80px;
+        padding-bottom: 50px;
+    }
+
+    /* Título más pequeño para que quepa en una sola línea en 430px */
+    .titulo {
+        font-size: 34px;
+    }
+
+    .subtitulo {
+        font-size: 14px;
+    }
+
+    /* Foto un poco más compacta para móvil */
+    .menu-offer-img-box {
+        height: 200px;
+    }
+
+    .menu-offer-body {
+        padding: 1.15rem;
+    }
+
+    .titulo-oferta {
+        font-size: 20px;
+    }
+
+    .menu-offer-includes li {
+        font-size: 14px;
+    }
+
+    .menu-carta-grid {
+        grid-template-columns: 1fr;
+    }
 }

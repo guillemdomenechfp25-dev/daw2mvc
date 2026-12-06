@@ -1,7 +1,9 @@
+/* Espacio superior para que el header fijo no tape el título */
 .carta-section {
     padding-top: 100px !important;
 }
 
+/* Título grande en ordenador */
 .titulo-carta {
     color: rgb(250, 250, 250);
     font-size: 60px;
@@ -12,7 +14,7 @@
     font-size: 16px;
 }
 
-/* BOTONES DE FILTRO */
+/* BOTONES DE FILTRO (TODO, HAMBURGUESAS, COMPLEMENTOS...) */
 .btn-filtro {
     background-color: rgba(255, 255, 255, 0.04);
     color: rgba(250, 250, 250, 0.7);
@@ -32,7 +34,7 @@
     border-color: rgb(250, 250, 250);
 }
 
-/* GRID Y TARJETAS */
+/* REJILLA DE PRODUCTOS: 4 columnas en ordenador */
 .destacados-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -40,6 +42,7 @@
     text-align: left;
 }
 
+/* TARJETA DE CADA PRODUCTO */
 .product-card {
     border-radius: 12px;
     overflow: hidden;
@@ -55,6 +58,7 @@
     object-fit: cover;
 }
 
+/* Caja inferior semitransparente con efecto cristal */
 .card-glass-content {
     padding: 20px;
     margin-top: -20px;
@@ -80,6 +84,7 @@
     margin-bottom: 18px;
 }
 
+/* Fila de botones de la tarjeta (Añadir + Engranaje) */
 .card-actions {
     display: flex;
     gap: 8px;
@@ -124,4 +129,42 @@
 .btn-edit:hover {
     border-color: rgb(196, 150, 120);
     color: rgb(196, 150, 120);
+}
+
+/* ==================== RESPONSIVE PARA TABLET (hasta 991px) ==================== */
+@media (max-width: 991.98px) {
+    /* En tablet pasamos de 4 columnas a 2 columnas para que no se vean apretadas */
+    .destacados-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 575px, cubre 430x932) ==================== */
+@media (max-width: 575.98px) {
+    /* Reducimos espacio arriba porque el header en móvil es más bajito */
+    .carta-section {
+        padding-top: 80px !important;
+    }
+
+    /* Título más pequeño para que quepa en una sola línea en 430px */
+    .titulo-carta {
+        font-size: 34px;
+    }
+
+    .subtitulo-carta {
+        font-size: 14px;
+    }
+
+    /* Botones de filtro algo más compactos para que quepan mejor en filas de 2 o 3 */
+    .btn-filtro {
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+
+    /* En móvil (430px) ponemos 1 tarjeta grande por fila para ver bien la foto y pulsar el botón */
+    .destacados-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
 }

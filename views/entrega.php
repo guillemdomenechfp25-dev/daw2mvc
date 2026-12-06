@@ -9,8 +9,16 @@ foreach ($carrito as $prod) {
     $subtotal += $prod['precio'] * $prod['cantidad'];
 }
 $iva = $subtotal * 0.10;
+
+$descuentoPct = (float) ($_SESSION['descuento'] ?? 0);
+$descuentoImporte = round($subtotal * $descuentoPct, 2);
+if ($descuentoImporte > $subtotal) {
+    $descuentoImporte = $subtotal;
+}
+$codigoDescuento = $_SESSION['codigo_descuento'] ?? '';
+
 $gastosEnvioInicial = 4.90;
-$totalInicial = $subtotal + $gastosEnvioInicial;
+$totalInicial = max(0, $subtotal - $descuentoImporte + $gastosEnvioInicial);
 ?>
 
 <section class="container-fluid header-container py-5 entrega-section">
@@ -152,14 +160,28 @@ $totalInicial = $subtotal + $gastosEnvioInicial;
                 <div class="p-4 entrega-card">
                     <p class="text-uppercase fw-bold mb-4 entrega-resumen-titulo">RESUMEN DEL PEDIDO</p>
 
+                    <?php if ($descuentoImporte > 0): ?>
+                        <div class="alert alert-success py-2 px-3 small mb-3" role="alert">
+                            Código <strong><?= htmlspecialchars($codigoDescuento) ?></strong> aplicado:
+                            10% de descuento.
+                        </div>
+                    <?php endif; ?>
+
                     <div class="d-flex justify-content-between mb-2 opacity-75 small">
                         <span class="entrega-subtotal">Subtotal</span>
                         <span class="entrega-subtotal"><?= number_format($subtotal, 2, ',', '.') ?> €</span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2 entrega-subtotal">
-                        <span>Descuento</span>
-                        <span>-</span>
+                        <span>
+                            Descuento
+                            <?php if ($descuentoImporte > 0): ?>
+                                <small class="text-success">(<?= htmlspecialchars($codigoDescuento) ?> 10%)</small>
+                            <?php endif; ?>
+                        </span>
+                        <span class="<?= $descuentoImporte > 0 ? 'text-success' : '' ?>">
+                            <?= $descuentoImporte > 0 ? '-' . number_format($descuentoImporte, 2, ',', '.') . ' €' : '-' ?>
+                        </span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2 entrega-subtotal">
@@ -191,6 +213,7 @@ $totalInicial = $subtotal + $gastosEnvioInicial;
 
 <script>
     const subtotal = <?= json_encode((float) $subtotal) ?>;
+    const descuentoImporte = <?= json_encode((float) $descuentoImporte) ?>;
     const radiosEntrega = document.querySelectorAll('input[name="tipo_entrega"]');
     const bloqueDireccion = document.getElementById('bloque-direccion');
     const bloqueRecogida = document.getElementById('bloque-recogida');
@@ -212,7 +235,7 @@ $totalInicial = $subtotal + $gastosEnvioInicial;
 
         const envio = esDomicilio ? 4.90 : 0.00;
         textoEnvio.textContent = formatearEuros(envio);
-        textoTotal.textContent = formatearEuros(subtotal + envio);
+        textoTotal.textContent = formatearEuros(Math.max(0, subtotal - descuentoImporte + envio));
     }
 
     // 1. Recuperar datos guardados de localStorage al cargar la página

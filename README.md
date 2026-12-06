@@ -90,7 +90,7 @@ Las rutas de perfil y administración requieren sesión iniciada; el panel de ad
 
 ## ✅ Checklist del proyecto
 
-Resumen: **36 cumplidos**, **14 parciales**, **20 no encontrados** y **15 no verificables** (85 puntos).
+Resumen: **37 cumplidos**, **14 parciales**, **19 no encontrados** y **15 no verificables** (85 puntos).
 
 Estados: **Cumplido** = implementado; **Parcial** = existe pero incompleto; **No encontrado** = no implementado; **No verificable** = requiere evidencia externa (GitHub, hosting, IDE, presentación o valoración visual).
 
@@ -118,9 +118,9 @@ Estados: **Cumplido** = implementado; **Parcial** = existe pero incompleto; **No
 | Varias ofertas, diseñadas individualmente | Parcial | Menús configurables en `OfertasController.php:11-149`; la tabla `ofertas` (`practica_tienda.sql:165`) no se usa en PHP. |
 | Añadir ofertas al carrito | Cumplido | `OfertasController.php:173-231` (`finalizarMenuEnCarrito`). |
 | Confirmar y finalizar pedido | Cumplido | `CarritoController.php:269`; `PedidoDAO::crearPedido`. |
-| Mostrar el último pedido al volver a entrar | Parcial | `views/perfil.php:50-102` muestra el historial completo, no específicamente el último. |
-| Panel de usuario: modificar datos personales | No encontrado | `views/perfil.php:26-47` solo muestra los datos; `UsuarioController` no tiene acción de actualización. |
-| Panel de usuario: ver pedidos realizados | Cumplido | `UsuarioController.php:108-119`; `views/perfil.php:50-102`. |
+| Mostrar el último pedido al volver a entrar | Parcial | `views/perfil.php` muestra el historial completo, no específicamente el último. |
+| Panel de usuario: modificar datos personales | Cumplido | Formulario editable en `views/perfil.php`; `UsuarioController::actualizarPerfil`; `UsuarioDAO::getById` y `actualizarPerfil`; actualiza `$_SESSION['usuario']`. |
+| Panel de usuario: ver pedidos realizados | Cumplido | `UsuarioController::perfil`; `views/perfil.php` (pestaña «Mis Pedidos»). |
 | Promoción por comprar una cantidad determinada | No encontrado | Solo existe el `2x1` en SQL (`practica_tienda.sql:738`) sin lógica de aplicación; no hay descuento por cantidad. |
 
 ### 🏗️ Estructura y código
@@ -142,7 +142,7 @@ Estados: **Cumplido** = implementado; **Parcial** = existe pero incompleto; **No
 | Sesión en localStorage o sessionStorage | No encontrado | No hay `localStorage`/`sessionStorage` en `js/`; se usa sesión PHP (`index.php:2`). |
 | Todo dinámico, sin recargar la página | Cumplido | `js/admin.js:2` usa `fetch`; pestañas Bootstrap en `views/admin.php:22-52`. |
 | Listar productos y pedidos (asíncrono) | Cumplido | `AdminController.php:77` (productos) y `:133` (pedidos); render en `js/admin.js`. |
-| Modificar productos y pedidos | Parcial | Productos: CRUD completo (`AdminController.php:77-101`); pedidos: solo estado/pago (`:136-138`). |
+| Modificar productos y pedidos | Parcial | Productos: CRUD completo (`AdminController.php:77-101`) con marca `personalizable` e ingredientes por defecto (`ProductoDAO::crearJson/actualizarJson`); pedidos: solo estado/pago (`:136-138`). |
 | Ordenar productos y pedidos | Cumplido | `js/admin.js:43-61` y `:63-82`; cabeceras `sortable` en `views/admin.php:132+`. |
 | Añadir/eliminar productos de un pedido y modificar precio final | No encontrado | `AdminController.php:133-143` solo actualiza estado/estado_pago y elimina el pedido completo. |
 | Filtrar por nombre, ID, precio, etc. | Parcial | `js/admin.js:107-117` (productos), `:595-607` (pedidos), `:707-718` (usuarios); no hay filtro por precio. |
@@ -169,7 +169,7 @@ Estados: **Cumplido** = implementado; **Parcial** = existe pero incompleto; **No
 | Home responsive para móvil (430x932) | Parcial | `.destacados-grid` fijo a 4 columnas (`css/home.css:209-213`); no hay `@media` en `home.css`. |
 | Página de productos/carta | Cumplido | `CartaController.php:11`; `views/carta.php`. |
 | Página de detalle de producto con ingredientes | Cumplido | `CarritoController.php:50`; `views/personalizar.php`. |
-| Proceso de compra: carrito y finalizar con precio e impuestos | Parcial | Se muestra IVA 10% (`views/carrito.php:47,156`) pero el total no lo suma: `$total = $subtotal` (`views/carrito.php:48`). |
+| Proceso de compra: carrito y finalizar con precio e impuestos | Parcial | Se muestra IVA 10% (`views/carrito.php`) pero el total no lo suma; sí se aplica el descuento `CUPRAEATS` del 10% en carrito, entrega, pago y `PedidoDAO::crearPedido`. |
 | Uso correcto de imágenes | Cumplido | Carpetas `img/carta`, `img/home`, `img/global`, `img/carrito`; uso en vistas. |
 | Uso tipográfico adecuado | Cumplido | Fuentes `CupraScreen` en `css/fonts/`. |
 | Principio de semejanza | No verificable | Valoración visual/subjetiva sin documento de diseño. |

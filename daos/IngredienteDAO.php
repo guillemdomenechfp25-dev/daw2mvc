@@ -1,5 +1,6 @@
 <?php
 include_once("config/dataBase.php");
+include_once("daos/ProductoDAO.php");
 
 class IngredienteDAO
 {
@@ -34,6 +35,7 @@ class IngredienteDAO
         $ingredientes = [];
         if ($result) {
             while ($row = $result->fetch_assoc()) {
+                $row['categorias'] = ProductoDAO::getCategoriasIngrediente((int) $row['id']);
                 $ingredientes[] = $row;
             }
         }
@@ -50,6 +52,11 @@ class IngredienteDAO
         $unidad = trim($datos['unidad'] ?? 'unidad');
         $activo = isset($datos['activo']) ? (int) $datos['activo'] : 1;
 
+        if ($nombre === '') {
+            $con->close();
+            return ["ok" => false, "error" => "El nombre del ingrediente es obligatorio."];
+        }
+
         // Comprobar si ya existe un ingrediente con ese nombre
         $stmtCheck = $con->prepare("SELECT id FROM ingredientes WHERE nombre = ?");
         $stmtCheck->bind_param("s", $nombre);
@@ -59,7 +66,7 @@ class IngredienteDAO
 
         if ($existe) {
             $con->close();
-            return false;
+            return ["ok" => false, "error" => "Ya existe un ingrediente con ese nombre."];
         }
 
         $stmt = $con->prepare(
@@ -68,12 +75,16 @@ class IngredienteDAO
         );
         $stmt->bind_param("sdsi", $nombre, $precio_extra, $unidad, $activo);
         $ok = $stmt->execute();
-        $nuevoId = $ok ? $con->insert_id : false;
+        $nuevoId = $ok ? (int) $con->insert_id : 0;
 
         $stmt->close();
         $con->close();
 
-        return $nuevoId;
+        if (!$ok) {
+            return ["ok" => false, "error" => "No se pudo crear el ingrediente."];
+        }
+
+        return ["ok" => true, "id" => $nuevoId];
     }
 
     public static function actualizarJson($id, $datos)
@@ -85,6 +96,11 @@ class IngredienteDAO
         $unidad = trim($datos['unidad'] ?? 'unidad');
         $activo = isset($datos['activo']) ? (int) $datos['activo'] : 1;
 
+        if ($nombre === '') {
+            $con->close();
+            return ["ok" => false, "error" => "El nombre del ingrediente es obligatorio."];
+        }
+
         // Comprobar si otro ingrediente distinto ya usa ese nombre
         $stmtCheck = $con->prepare("SELECT id FROM ingredientes WHERE nombre = ? AND id != ?");
         $stmtCheck->bind_param("si", $nombre, $id);
@@ -94,7 +110,7 @@ class IngredienteDAO
 
         if ($existe) {
             $con->close();
-            return false;
+            return ["ok" => false, "error" => "Ya existe otro ingrediente con ese nombre."];
         }
 
         $stmt = $con->prepare(
@@ -108,7 +124,11 @@ class IngredienteDAO
         $stmt->close();
         $con->close();
 
-        return $ok;
+        if (!$ok) {
+            return ["ok" => false, "error" => "No se pudo actualizar el ingrediente."];
+        }
+
+        return ["ok" => true];
     }
 
     public static function cambiarEstadoJson($id, $activo)
@@ -131,7 +151,10 @@ class IngredienteDAO
 
             if ((int) ($res['total'] ?? 0) > 0) {
                 $con->close();
-                return false;
+                return [
+                    "ok" => false,
+                    "error" => "No se puede desactivar: está asociado a productos activos."
+                ];
             }
         }
 
@@ -142,7 +165,11 @@ class IngredienteDAO
         $stmt->close();
         $con->close();
 
-        return $ok;
+        if (!$ok) {
+            return ["ok" => false, "error" => "No se pudo cambiar el estado del ingrediente."];
+        }
+
+        return ["ok" => true];
     }
 
     public static function eliminarJson($id)
@@ -163,7 +190,10 @@ class IngredienteDAO
 
         if ((int) ($res['total'] ?? 0) > 0) {
             $con->close();
-            return false;
+            return [
+                "ok" => false,
+                "error" => "No se puede eliminar: está asociado a productos o pedidos. Usa Desactivar."
+            ];
         }
 
         $stmt = $con->prepare("DELETE FROM ingredientes WHERE id = ?");
@@ -173,6 +203,10 @@ class IngredienteDAO
         $stmt->close();
         $con->close();
 
-        return $ok;
+        if (!$ok) {
+            return ["ok" => false, "error" => "No se pudo eliminar el ingrediente."];
+        }
+
+        return ["ok" => true];
     }
 }

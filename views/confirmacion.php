@@ -9,15 +9,17 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
 ?>
 
 <section class="container-fluid header-container confirmacion-section">
-    <!-- CABECERA: TÍTULO + LINEA TEMPORAL (Paso 4 activo) -->
-    <div class="text-center mb-4">
-        <h1 class="text-uppercase fw-bold mb-4 confirmacion-titulo">Confirmación</h1>
-        <div class="d-flex justify-content-center align-items-center gap-4 confirmacion-progreso-texto">
-            <!-- Paso 1 -->
+    <!-- CABECERA: TÍTULO + LÍNEA TEMPORAL (Paso 4 activo) -->
+    <div class="text-center mb-3 mb-md-4">
+        <h1 class="text-uppercase fw-bold mb-3 mb-md-4 confirmacion-titulo">Confirmación</h1>
+
+        <!-- gap-2 en móvil para que quepan los 4 pasos en 430px; gap-md-4 en ordenador -->
+        <div class="d-flex justify-content-center align-items-center gap-2 gap-md-4 confirmacion-progreso-texto">
+            <!-- Paso 1: en móvil ocultamos la palabra (d-none d-sm-inline) y dejamos solo el círculo con el 1 -->
             <div class="d-flex align-items-center gap-2 opacity-75">
                 <span
                     class="rounded-circle d-inline-flex justify-content-center align-items-center confirmacion-redonda-offline">1</span>
-                <span class="confirmacion-texto-offline">Carrito</span>
+                <span class="confirmacion-texto-offline d-none d-sm-inline">Carrito</span>
             </div>
             <div class="confirmacion-linea"></div>
 
@@ -25,7 +27,7 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
             <div class="d-flex align-items-center gap-2 opacity-75">
                 <span
                     class="rounded-circle d-inline-flex justify-content-center align-items-center confirmacion-redonda-offline">2</span>
-                <span class="confirmacion-texto-offline">Entrega</span>
+                <span class="confirmacion-texto-offline d-none d-sm-inline">Entrega</span>
             </div>
             <div class="confirmacion-linea"></div>
 
@@ -33,11 +35,11 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
             <div class="d-flex align-items-center gap-2 opacity-75">
                 <span
                     class="rounded-circle d-inline-flex justify-content-center align-items-center confirmacion-redonda-offline">3</span>
-                <span class="confirmacion-texto-offline">Pago</span>
+                <span class="confirmacion-texto-offline d-none d-sm-inline">Pago</span>
             </div>
             <div class="confirmacion-linea"></div>
 
-            <!-- Paso 4: Confirmación (Activo) -->
+            <!-- Paso 4: Confirmación (Activo: este sí muestra siempre su texto) -->
             <div class="d-flex align-items-center gap-2">
                 <span
                     class="rounded-circle d-inline-flex justify-content-center align-items-center fw-bold confirmacion-redonda-online">4</span>
@@ -46,7 +48,7 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
         </div>
     </div>
 
-    <!-- BLOQUE CENTRAL: CHECK + MENSAJE + BOTÓN -->
+    <!-- BLOQUE CENTRAL: CÍRCULO CON CHECK + MENSAJE + BOTÓN -->
     <div class="text-center confirmacion-hero">
         <div class="confirmacion-check-circulo">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
@@ -73,10 +75,11 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
     </div>
 
     <!-- 3 TARJETAS INFERIORES (NÚMERO, FECHA Y HORA, MÉTODO DE ENTREGA) -->
+    <!-- col-12 en móvil apila las 3 tarjetas una debajo de otra; col-md-4 las pone en 3 columnas en ordenador -->
     <div class="mx-auto confirmacion-info-grid">
         <div class="row g-3">
             <!-- Tarjeta 1: Número de pedido -->
-            <div class="col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="confirmacion-info-card d-flex align-items-center gap-3">
                     <div class="confirmacion-info-icono">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -94,7 +97,7 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
             </div>
 
             <!-- Tarjeta 2: Fecha y hora -->
-            <div class="col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="confirmacion-info-card d-flex align-items-center gap-3">
                     <div class="confirmacion-info-icono">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -113,7 +116,7 @@ $textoEntrega = ($pedido['entrega']['tipo_entrega'] ?? 'domicilio') === 'domicil
             </div>
 
             <!-- Tarjeta 3: Método de entrega -->
-            <div class="col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="confirmacion-info-card d-flex align-items-center gap-3">
                     <div class="confirmacion-info-icono">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"

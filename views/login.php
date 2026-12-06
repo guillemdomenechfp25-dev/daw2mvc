@@ -2,8 +2,10 @@
 
 <?php $redirect = htmlspecialchars($_GET['redirect'] ?? $_POST['redirect'] ?? ''); ?>
 
-<section class="d-flex justify-content-center auth-section-login">
-    <div class="p-md-5 auth-card">
+<!-- px-3 deja aire a los lados en móvil para que la tarjeta no toque los bordes de los 430px -->
+<section class="d-flex justify-content-center px-3 auth-section-login">
+    <!-- p-4 da espacio interior en móvil; p-md-5 mantiene el tamaño en ordenador -->
+    <div class="p-4 p-md-5 auth-card">
         <h2 class="text-center text-uppercase fw-bold mb-4">Iniciar Sesión</h2>
 
         <?php if (!empty($error)): ?>

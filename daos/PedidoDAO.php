@@ -3,7 +3,7 @@ include_once("config/dataBase.php");
 
 class PedidoDAO
 {
-    public static function crearPedido($usuarioId, $carrito, $entrega, $metodoPago)
+    public static function crearPedido($usuarioId, $carrito, $entrega, $metodoPago, $descuento = 0.00)
     {
         $con = DataBase::connect();
 
@@ -12,7 +12,14 @@ class PedidoDAO
             $subtotal += $item['precio'] * $item['cantidad'];
         }
 
-        $descuento = 0.00;
+        $descuento = (float) $descuento;
+        if ($descuento < 0) {
+            $descuento = 0;
+        }
+        if ($descuento > $subtotal) {
+            $descuento = $subtotal;
+        }
+
         $gastosEnvio = (float) ($entrega['gastos_envio'] ?? 0);
         $total = $subtotal - $descuento + $gastosEnvio;
 

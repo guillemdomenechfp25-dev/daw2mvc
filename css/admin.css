@@ -1,3 +1,4 @@
+/* Contenedor principal de la sección de administración */
 .admin-section {
     padding-top: 115px;
     padding-bottom: 60px;
@@ -14,7 +15,15 @@
     color: rgb(196, 150, 120);
 }
 
-/* Pestañas */
+/* Estilo de las pestañas superiores (Resumen, Productos, Ofertas...) */
+.admin-tabs {
+    scrollbar-width: none; /* Oculta la barra gris fea en Firefox al deslizar en móvil */
+}
+
+.admin-tabs::-webkit-scrollbar {
+    display: none; /* Oculta la barra de scroll en Chrome/Safari móvil */
+}
+
 .admin-tabs .nav-link {
     background-color: #121215;
     color: rgba(255, 255, 255, 0.7);
@@ -22,6 +31,7 @@
     border-radius: 6px;
     padding: 0.6rem 1.3rem;
     font-weight: 500;
+    white-space: nowrap; /* Evita que el texto de la pestaña se parta en dos líneas */
     transition: all 0.2s ease;
 }
 
@@ -37,13 +47,14 @@
     font-weight: 700;
 }
 
-/* Tarjeta contenedor y filtros */
+/* Caja oscura que envuelve filtros y tablas */
 .admin-card {
     background-color: #121215;
     border: 1px solid rgba(196, 150, 120, 0.25);
     border-radius: 10px;
 }
 
+/* Cajas de texto y desplegables oscuros */
 .admin-input,
 .admin-select {
     background-color: #09090b;
@@ -63,7 +74,7 @@
     color: rgba(255, 255, 255, 0.4);
 }
 
-/* Botones cobre */
+/* Botón principal color cobre */
 .btn-cupra {
     background-color: rgb(196, 150, 120);
     color: #09090b;
@@ -107,6 +118,11 @@
     white-space: nowrap;
 }
 
+/* Evita que las celdas de la tabla se aplasten en móvil; se desliza lateralmente */
+.admin-table tbody td {
+    white-space: nowrap;
+}
+
 .sortable {
     cursor: pointer;
     user-select: none;
@@ -138,7 +154,7 @@
     border: 1px solid rgba(196, 150, 120, 0.45);
 }
 
-/* Modales oscuros */
+/* Ventanas emergentes (modales) oscuras */
 .admin-modal {
     background-color: #121215;
     color: #ffffff;
@@ -148,6 +164,47 @@
 .admin-modal .modal-header,
 .admin-modal .modal-footer {
     border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Caja con scroll para marcar ingredientes por defecto del producto */
+.prod-ingredientes-lista {
+    max-height: 230px;
+    overflow-y: auto;
+    padding: 0.45rem;
+    background-color: #09090b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+}
+
+.prod-ingrediente-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 0.4rem;
+    border-radius: 4px;
+    color: #f4f4f5;
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.prod-ingrediente-item:hover {
+    background-color: rgba(196, 150, 120, 0.12);
+}
+
+.prod-ingrediente-item input {
+    accent-color: rgb(196, 150, 120);
+    flex-shrink: 0;
+}
+
+.prod-ingrediente-item small {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+}
+
+.admin-modal .form-check-input:checked {
+    background-color: rgb(196, 150, 120);
+    border-color: rgb(196, 150, 120);
 }
 
 .btn-disabled-wrap {
@@ -160,7 +217,7 @@
     opacity: 0.4;
 }
 
-/* Sección de productos desactivados */
+/* Bloque de elementos desactivados */
 .admin-card-inactive {
     background-color: #0e0e11;
     border: 1px dashed rgba(196, 150, 120, 0.25);
@@ -176,7 +233,7 @@
     opacity: 1;
 }
 
-/* Tarjetas KPI Resumen */
+/* Tarjetas de números del Resumen (KPI) */
 .kpi-card {
     background-color: #121215;
     border: 1px solid rgba(196, 150, 120, 0.25);
@@ -213,4 +270,28 @@
 
 .kpi-card-highlight .kpi-value {
     color: rgb(196, 150, 120);
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 767px, cubre 430x932) ==================== */
+@media (max-width: 767.98px) {
+    /* Reducimos el espacio superior porque el header móvil es más bajito */
+    .admin-section {
+        padding-top: 85px;
+        padding-bottom: 40px;
+    }
+
+    /* Pestañas un poco más compactas para que quepan varias a la vista */
+    .admin-tabs .nav-link {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.88rem;
+    }
+
+    /* Tarjetas KPI ligeramente más compactas en móvil */
+    .kpi-card {
+        padding: 1rem;
+    }
+
+    .kpi-value {
+        font-size: 1.5rem;
+    }
 }

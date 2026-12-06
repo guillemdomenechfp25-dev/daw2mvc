@@ -209,6 +209,36 @@ class CarritoController
         exit;
     }
 
+    public function aplicarDescuento()
+    {
+        if (empty($_SESSION['carrito'])) {
+            header("Location: index.php?controller=carrito&action=index");
+            exit;
+        }
+
+        $codigo = trim($_POST['codigo'] ?? '');
+
+        if (strcasecmp($codigo, 'cupraeats') === 0) {
+            $_SESSION['descuento'] = 0.10;
+            $_SESSION['codigo_descuento'] = 'CUPRAEATS';
+            unset($_SESSION['error_descuento']);
+            header("Location: index.php?controller=carrito&action=entrega");
+            exit;
+        }
+
+        unset($_SESSION['descuento'], $_SESSION['codigo_descuento']);
+        $_SESSION['error_descuento'] = "Código no válido. Prueba con CUPRAEATS.";
+        header("Location: index.php?controller=carrito&action=index");
+        exit;
+    }
+
+    public function quitarDescuento()
+    {
+        unset($_SESSION['descuento'], $_SESSION['codigo_descuento'], $_SESSION['error_descuento']);
+        header("Location: index.php?controller=carrito&action=index");
+        exit;
+    }
+
     public function entrega()
     {
         if (empty($_SESSION['carrito'])) {
@@ -278,18 +308,28 @@ class CarritoController
         $entrega = $_SESSION['entrega'];
         $metodoPago = ($_POST['metodo_pago'] ?? 'tarjeta') === 'efectivo' ? 'efectivo' : 'tarjeta';
 
-        $pedidoId = PedidoDAO::crearPedido($usuarioId, $carrito, $entrega, $metodoPago);
+        $subtotal = 0;
+        foreach ($carrito as $item) {
+            $subtotal += $item['precio'] * $item['cantidad'];
+        }
+
+        $descuentoPorcentaje = (float) ($_SESSION['descuento'] ?? 0);
+        $descuento = round($subtotal * $descuentoPorcentaje, 2);
+        if ($descuento < 0) {
+            $descuento = 0;
+        }
+        if ($descuento > $subtotal) {
+            $descuento = $subtotal;
+        }
+        $codigoDescuento = $_SESSION['codigo_descuento'] ?? '';
+        $gastosEnvio = (float) ($entrega['gastos_envio'] ?? 0);
+
+        $pedidoId = PedidoDAO::crearPedido($usuarioId, $carrito, $entrega, $metodoPago, $descuento);
 
         if (!$pedidoId) {
             header("Location: index.php?controller=carrito&action=pago");
             exit;
         }
-
-        $subtotal = 0;
-        foreach ($carrito as $item) {
-            $subtotal += $item['precio'] * $item['cantidad'];
-        }
-        $gastosEnvio = (float) ($entrega['gastos_envio'] ?? 0);
 
         $_SESSION['ultimo_pedido'] = [
             'id' => $pedidoId,
@@ -297,12 +337,17 @@ class CarritoController
             'entrega' => $entrega,
             'metodo_pago' => $metodoPago,
             'subtotal' => $subtotal,
+            'descuento' => $descuento,
+            'codigo_descuento' => $codigoDescuento,
             'gastos_envio' => $gastosEnvio,
-            'total' => $subtotal + $gastosEnvio
+            'total' => max(0, $subtotal - $descuento + $gastosEnvio)
         ];
 
         unset($_SESSION['carrito']);
         unset($_SESSION['entrega']);
+        unset($_SESSION['descuento']);
+        unset($_SESSION['codigo_descuento']);
+        unset($_SESSION['error_descuento']);
 
         header("Location: index.php?controller=carrito&action=confirmacion");
         exit;

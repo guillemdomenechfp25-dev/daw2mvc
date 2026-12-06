@@ -1,3 +1,4 @@
+/* Espacio superior para que el header fijo no tape la tarjeta */
 .perfil-section {
     padding-top: 100px !important;
     min-height: 80vh;
@@ -38,6 +39,34 @@
     font-size: 0.95rem;
 }
 
+.perfil-input {
+    background-color: #09090b;
+    color: #fafafa;
+    border: 1px solid #2e2e34;
+}
+
+.perfil-input:focus {
+    background-color: #09090b;
+    color: #ffffff;
+    border-color: rgb(196, 150, 120);
+    box-shadow: 0 0 0 0.2rem rgba(196, 150, 120, 0.2);
+}
+
+.perfil-input::placeholder {
+    color: #71717a;
+}
+
+/* Evita que el autocompletado del navegador ponga el fondo blanco y el texto negro */
+.perfil-input:-webkit-autofill,
+.perfil-input:-webkit-autofill:hover,
+.perfil-input:-webkit-autofill:focus,
+.perfil-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #09090b inset !important;
+    -webkit-text-fill-color: #fafafa !important;
+    caret-color: #fafafa;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
 .perfil-texto-cobre {
     color: rgb(196, 150, 120);
 }
@@ -51,4 +80,21 @@
 .perfil-btn-principal:hover {
     background-color: #e4e4e7;
     color: #09090b;
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 575px, cubre 430x932) ==================== */
+@media (max-width: 575.98px) {
+    .perfil-section {
+        padding-top: 80px !important;
+    }
+
+    /* En móvil cada pestaña ocupa exactamente la mitad del ancho */
+    .perfil-tabs .nav-item {
+        flex: 1 1 0;
+    }
+
+    .perfil-tabs .nav-link {
+        font-size: 0.78rem;
+        padding: 0.55rem 0.5rem;
+    }
 }

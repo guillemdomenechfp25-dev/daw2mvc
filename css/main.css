@@ -1,3 +1,4 @@
+/* Cargamos las fuentes personalizadas de Cupra */
 @font-face {
     font-family: 'CupraScreen';
     src: url('fonts/CupraScreen-Light.ttf') format('truetype');
@@ -16,6 +17,7 @@
     font-weight: 500;
 }
 
+/* Aplicamos la fuente a toda la web */
 *,
 body,
 button,
@@ -25,11 +27,13 @@ textarea {
     font-family: 'CupraScreen', sans-serif !important;
 }
 
+/* Márgenes laterales del header y del footer */
 .header-container {
     padding-left: 4%;
     padding-right: 4%;
 }
 
+/* Barra superior fija con efecto cristal difuminado */
 header {
     z-index: 1000;
     background-color: rgba(21, 24, 30, 0.4);
@@ -38,14 +42,33 @@ header {
     transition: transform 0.3s ease-in-out, background-color 0.3s ease;
 }
 
+/* Clase que sube el header hacia arriba para ocultarlo al hacer scroll hacia abajo */
 header.header-hidden {
     transform: translateY(-100%);
 }
 
+/* Evita cualquier desplazamiento horizontal accidental en móvil */
+html,
 body {
     background-color: rgb(21, 24, 30);
+    overflow-x: hidden;
 }
 
+/* Tamaño normal del logo y los iconos en ordenador */
+.logo-header {
+    height: 70px;
+}
+
+.icono-header {
+    height: 30px;
+}
+
+/* Ponemos en blanco las 3 rayitas del botón hamburguesa de Bootstrap (por defecto son negras) */
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Color de los enlaces del menú */
 .nav-item {
     color: rgb(250, 250, 250);
 }
@@ -54,10 +77,12 @@ body {
     color: rgb(243, 243, 247);
 }
 
+/* Línea sutil arriba del footer */
 .footer-class {
     border-top: 1px solid rgba(250, 250, 250, 0.1) !important;
 }
 
+/* Bolita naranja/cobre con el número de productos del carrito */
 .carrito-contador {
     width: 18px;
     height: 18px;
@@ -73,7 +98,7 @@ body {
     color: rgb(196, 150, 120) !important;
 }
 
-/*USER*/
+/* Estilos del desplegable del usuario */
 .user-dropdown-btn {
     font-size: 0.95rem;
     box-shadow: none !important;
@@ -99,4 +124,30 @@ body {
 
 .user-dropdown-menu .dropdown-divider {
     border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 767px, cubre 430x932) ==================== */
+@media (max-width: 767.98px) {
+    /* En móvil hacemos el logo un poco más pequeño para que no choque con los iconos */
+    .logo-header {
+        height: 48px;
+    }
+
+    /* Iconos de carrito y perfil ligeramente más compactos */
+    .icono-header {
+        height: 26px;
+    }
+
+    /* Fondo oscuro sólido al desplegar el menú hamburguesa para que se lean bien los enlaces */
+    #menuPrincipal {
+        background-color: rgba(21, 24, 30, 0.96);
+        border-radius: 10px;
+        margin-top: 0.5rem;
+        padding-bottom: 0.75rem;
+    }
+
+    /* Texto del copyright un poco más pequeño en móvil */
+    .footer-copy {
+        font-size: 0.85rem;
+    }
 }

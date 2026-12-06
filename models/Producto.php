@@ -9,6 +9,7 @@ class Producto
     protected $precio;
     protected $imagen;
     protected $activo;
+    protected $personalizable;
 
     public function __construct(
         $categoria_id = null,
@@ -67,6 +68,10 @@ class Producto
     {
         return $this->activo;
     }
+    public function getPersonalizable()
+    {
+        return $this->personalizable;
+    }
 
     // --- SETTERS ---
     public function setId($id)
@@ -102,6 +107,11 @@ class Producto
     public function setActivo($activo)
     {
         $this->activo = $activo;
+        return $this;
+    }
+    public function setPersonalizable($personalizable)
+    {
+        $this->personalizable = $personalizable;
         return $this;
     }
 }

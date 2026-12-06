@@ -1,4 +1,6 @@
+/* ==================== 1. BANNER PRINCIPAL ==================== */
 .banner-container {
+    position: relative; /* Necesario para que el texto de dentro se posicione respecto al banner */
     width: 100%;
     height: 100vh;
 }
@@ -10,10 +12,12 @@
     object-position: center;
 }
 
+/* Caja con el título, subtítulo y botón encima del banner */
 .banner-content {
     position: absolute;
-    top: 49%;
+    top: 50%;
     left: 4%;
+    right: 4%;
     transform: translateY(-50%);
     max-width: 600px;
     color: rgb(250, 250, 250);
@@ -34,6 +38,7 @@
     margin-bottom: 28px;
 }
 
+/* ==================== 2. CARRUSEL DE 3 PASOS ==================== */
 .slider-seccion {
     overflow: hidden;
     position: relative;
@@ -56,6 +61,7 @@
     will-change: transform;
 }
 
+/* Cada tarjeta del carrusel en ordenador ocupa el 75% del ancho */
 .slider-card {
     flex: 0 0 75%;
     min-width: 0;
@@ -73,6 +79,7 @@
     object-fit: cover;
 }
 
+/* Recuadro oscuro con efecto cristal dentro de la tarjeta del carrusel */
 .card-overlay {
     position: absolute;
     top: 50%;
@@ -102,6 +109,7 @@
     line-height: 1.5;
 }
 
+/* Botón blanco estilo CUPRA */
 .boton-s1 {
     display: inline-flex;
     align-items: center;
@@ -132,6 +140,7 @@
     color: rgb(14, 14, 16);
 }
 
+/* Flechas izquierda y derecha del carrusel */
 .slider-btn {
     position: absolute;
     top: 50%;
@@ -180,8 +189,7 @@
     right: 20px;
 }
 
-/*DESTACADOS*/
-
+/* ==================== 3. PLATOS DESTACADOS ==================== */
 .destacados-section {
     width: 100%;
     padding: 80px 4% 40px 4%;
@@ -206,6 +214,7 @@
     text-transform: uppercase;
 }
 
+/* Rejilla de 4 columnas en ordenador */
 .destacados-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -280,7 +289,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s ease, border-color 0.3s ease;
-    text-transform: uppercase;    
+    text-transform: uppercase;
 }
 
 .btn-add:hover {
@@ -307,9 +316,7 @@
     color: rgb(196, 150, 120);
 }
 
-/*DESTACADOS*/
-
-/*SECTION EXPERIENCIA*/
+/* ==================== 4. SECCIÓN EXPERIENCIA ==================== */
 .experiencia-contenido {
     padding-left: 4% !important;
     padding-right: 4% !important;
@@ -326,12 +333,8 @@
     display: block;
 }
 
-/* ==========================================
-   COLORES Y TIPOGRAFÍAS ESPECÍFICAS
-   ========================================== */
-
 .experiencia-card {
-    color: rgb(250, 250, 250);;
+    color: rgb(250, 250, 250);
 }
 
 .subtitulo-corta {
@@ -382,7 +385,114 @@
     overflow: hidden;
 }
 
-/* HALO/RESPLANDOR AMBIENTAL DERECHO */
-.experiencia-glow {
-    position: relative;
+/* ==================== RESPONSIVE PARA TABLET (hasta 991px) ==================== */
+@media (max-width: 991.98px) {
+    /* En tablet ponemos 2 columnas en destacados */
+    .destacados-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    /* En tablet la caja de texto del carrusel ocupa la mitad de la tarjeta */
+    .card-overlay {
+        width: 55%;
+    }
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 575px, cubre 430x932) ==================== */
+@media (max-width: 575.98px) {
+    /* 1. Banner: en móvil ocupa el 85% del alto de pantalla y el título es más proporcionado */
+    .banner-container {
+        height: 85vh;
+    }
+
+    .banner-content {
+        top: auto;
+        bottom: 40px;
+        transform: none;
+    }
+
+    .banner-content h1 {
+        font-size: 34px;
+        line-height: 1.15;
+    }
+
+    .banner-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    /* 2. Carrusel: en móvil cada tarjeta ocupa el 88% del ancho y el texto va abajo a todo lo ancho */
+    .slider-track {
+        gap: 14px;
+    }
+
+    .slider-card {
+        flex: 0 0 88%;
+        height: 440px;
+        border-radius: 16px;
+    }
+
+    .card-overlay {
+        top: auto;
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+        max-width: none;
+        transform: none;
+        padding: 18px 20px;
+    }
+
+    .card-overlay h3 {
+        font-size: 20px;
+        margin-bottom: 6px;
+    }
+
+    .card-overlay p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    /* Flechas del carrusel más pequeñas y arriba para no tapar el texto de abajo */
+    .slider-btn {
+        top: 22%;
+        width: 38px;
+        height: 38px;
+    }
+
+    .prev-btn {
+        left: 8px;
+    }
+
+    .next-btn {
+        right: 8px;
+    }
+
+    /* 3. Platos destacados: 1 tarjeta grande por fila en móvil (430px) */
+    .destacados-section {
+        padding: 45px 4% 25px 4%;
+    }
+
+    .destacados-header h2 {
+        font-size: 24px;
+    }
+
+    .destacados-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    /* 4. Sección Experiencia: foto más bajita y título adaptado a 430px */
+    .experiencia-img-wrapper {
+        min-height: 240px;
+    }
+
+    .titulo-experiencia {
+        font-size: 28px;
+    }
+
+    .texto-experiencia {
+        font-size: 14px;
+    }
 }

@@ -1,19 +1,34 @@
 <link rel="stylesheet" href="css/perfil.css">
 
-<section class="container-fluid d-flex align-items-start justify-content-center py-5 text-white perfil-section">
-    <div class="w-100 p-4 p-md-5 rounded-3 perfil-card">
+<!-- px-3 deja un pequeño margen lateral para que la caja no toque los bordes en 430px -->
+<section
+    class="container-fluid d-flex align-items-start justify-content-center px-3 py-4 py-md-5 text-white perfil-section">
+    <!-- p-3 en móvil para aprovechar el ancho; p-md-5 mantiene el relleno amplio en ordenador -->
+    <div class="w-100 p-3 p-md-5 rounded-3 perfil-card">
         <h2 class="text-center text-uppercase fw-bold mb-4">Mi Perfil</h2>
 
-        <!-- PESTAÑAS -->
+        <?php if (!empty($mensaje)): ?>
+            <div class="alert alert-success py-2 px-3 small text-center" role="alert">
+                <?= htmlspecialchars($mensaje) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (!empty($error)): ?>
+            <div class="alert alert-danger py-2 px-3 small text-center" role="alert">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <!-- PESTAÑAS: en móvil ocupan 50% cada una para quedar perfectamente alineadas -->
         <ul class="nav nav-pills justify-content-center gap-2 mb-4 perfil-tabs" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active text-uppercase fw-semibold" id="tab-datos-btn" data-bs-toggle="pill"
-                    data-bs-target="#tab-datos" type="button" role="tab">
+                <button class="nav-link active text-uppercase fw-semibold w-100" id="tab-datos-btn"
+                    data-bs-toggle="pill" data-bs-target="#tab-datos" type="button" role="tab">
                     Mis Datos
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link text-uppercase fw-semibold" id="tab-pedidos-btn" data-bs-toggle="pill"
+                <button class="nav-link text-uppercase fw-semibold w-100" id="tab-pedidos-btn" data-bs-toggle="pill"
                     data-bs-target="#tab-pedidos" type="button" role="tab">
                     Mis Pedidos (<?= count($pedidos ?? []) ?>)
                 </button>
@@ -23,28 +38,45 @@
         <div class="tab-content">
             <!-- PESTAÑA 1: DATOS DEL USUARIO -->
             <div class="tab-pane fade show active" id="tab-datos" role="tabpanel">
-                <div class="d-grid gap-3 mb-4">
-                    <div class="rounded-2 px-3 py-2 perfil-caja">
-                        <span class="d-block text-uppercase mb-1 perfil-label">Nombre</span>
-                        <span
-                            class="text-white fw-semibold perfil-valor"><?= htmlspecialchars($usuario['nombre']) ?></span>
+                <form action="index.php?controller=usuario&action=actualizarPerfil" method="POST"
+                    class="d-grid gap-3 mb-4">
+                    <div>
+                        <label for="perfil-nombre" class="d-block text-uppercase mb-1 perfil-label">Nombre</label>
+                        <input type="text" id="perfil-nombre" name="nombre" class="form-control perfil-input"
+                            value="<?= htmlspecialchars($usuario['nombre']) ?>" autocomplete="name" required>
                     </div>
 
-                    <div class="rounded-2 px-3 py-2 perfil-caja">
-                        <span class="d-block text-uppercase mb-1 perfil-label">Email</span>
-                        <span class="text-white perfil-valor"><?= htmlspecialchars($usuario['email']) ?></span>
+                    <div>
+                        <label for="perfil-email" class="d-block text-uppercase mb-1 perfil-label">Email</label>
+                        <input type="email" id="perfil-email" name="email" class="form-control perfil-input"
+                            value="<?= htmlspecialchars($usuario['email']) ?>" autocomplete="email" required>
                     </div>
 
-                    <div class="rounded-2 px-3 py-2 perfil-caja">
-                        <span class="d-block text-uppercase mb-1 perfil-label">Teléfono</span>
-                        <span class="text-white perfil-valor"><?= htmlspecialchars($usuario['telefono']) ?></span>
+                    <div>
+                        <label for="perfil-telefono" class="d-block text-uppercase mb-1 perfil-label">Teléfono</label>
+                        <input type="tel" id="perfil-telefono" name="telefono" class="form-control perfil-input"
+                            value="<?= htmlspecialchars($usuario['telefono'] ?? '') ?>" autocomplete="tel">
                     </div>
 
-                    <div class="rounded-2 px-3 py-2 perfil-caja">
-                        <span class="d-block text-uppercase mb-1 perfil-label">Dirección habitual</span>
-                        <span class="text-white perfil-valor"><?= htmlspecialchars($usuario['direccion']) ?></span>
+                    <div>
+                        <label for="perfil-direccion" class="d-block text-uppercase mb-1 perfil-label">Dirección
+                            habitual</label>
+                        <input type="text" id="perfil-direccion" name="direccion" class="form-control perfil-input"
+                            value="<?= htmlspecialchars($usuario['direccion'] ?? '') ?>" autocomplete="street-address">
                     </div>
-                </div>
+
+                    <div>
+                        <label for="perfil-password" class="d-block text-uppercase mb-1 perfil-label">Nueva
+                            contraseña</label>
+                        <input type="password" id="perfil-password" name="password" class="form-control perfil-input"
+                            placeholder="Dejar en blanco para mantener la actual" autocomplete="new-password">
+                        <div class="form-text text-secondary small">Solo se cambia si escribes una contraseña nueva.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn py-2 fw-bold text-uppercase perfil-btn-principal mt-2">Guardar
+                        cambios</button>
+                </form>
             </div>
 
             <!-- PESTAÑA 2: HISTORIAL DE PEDIDOS -->
@@ -61,10 +93,11 @@
                             $fecha = date('d/m/Y H:i', strtotime($ped['fecha_pedido']));
                             ?>
                             <div class="rounded-2 p-3 perfil-caja">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <div>
+                                <!-- flex-wrap + gap-2 evita que el código, la fecha y el badge choquen en 430px -->
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <div class="d-flex flex-wrap align-items-baseline gap-2">
                                         <span class="fw-bold perfil-texto-cobre"><?= $codigo ?></span>
-                                        <span class="small text-secondary ms-2"><?= $fecha ?></span>
+                                        <span class="small text-secondary"><?= $fecha ?></span>
                                     </div>
                                     <span class="badge bg-dark border border-secondary text-uppercase">
                                         <?= htmlspecialchars($ped['estado']) ?>

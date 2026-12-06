@@ -55,17 +55,12 @@
     text-transform: uppercase;
 }
 
+/* Rejilla de 2 columnas en ordenador para los ingredientes */
 .grid-ingredientes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
     width: 100%;
-}
-
-@media (max-width: 576px) {
-    .grid-ingredientes {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Pastilla individual de ingrediente */
@@ -169,7 +164,7 @@
 }
 
 /* =========================================================
-   COLUMNA DERECHA: CABECERA + RESUMEN OSCURO SIN BORDE
+   COLUMNA DERECHA: CABECERA + RESUMEN OSCURO
    ========================================================= */
 
 .producto-titulo {
@@ -195,7 +190,7 @@
     max-width: 90%;
 }
 
-/* Caja resumen: tono más oscuro que el fondo y sin borde */
+/* Caja resumen oscura */
 .resumen-card {
     background-color: #101113;
     border: none;
@@ -317,4 +312,69 @@
 .btn-anadir-carrito:hover {
     background-color: #c47d58;
     color: #101113;
+}
+
+/* ==================== RESPONSIVE PARA MÓVIL (hasta 576px, cubre 430x932) ==================== */
+@media (max-width: 576px) {
+    /* Ajustamos el espacio superior porque el header en móvil es más bajo */
+    .personalizar-page {
+        padding-top: 78px !important;
+        padding-bottom: 2rem;
+    }
+
+    /* En móvil ponemos 1 ingrediente por fila a todo lo ancho */
+    .grid-ingredientes {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+    }
+
+    /* Hacemos las pastillas de ingredientes y botones - / + más grandes para pulsar cómodamente con el dedo */
+    .ing-pill {
+        padding: 0.6rem 0.75rem;
+    }
+
+    .ing-nombre {
+        font-size: 0.78rem;
+    }
+
+    .ing-subtexto {
+        font-size: 0.7rem;
+    }
+
+    .btn-qty {
+        width: 30px;
+        height: 32px;
+        font-size: 1.05rem;
+    }
+
+    .input-qty {
+        width: 28px;
+        font-size: 0.82rem;
+    }
+
+    /* Título y descripción del producto proporcionados para pantalla de 430px */
+    .producto-titulo {
+        font-size: 1.65rem;
+        letter-spacing: 1.5px;
+    }
+
+    .producto-precio-cabecera {
+        font-size: 1.25rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .producto-descripcion {
+        max-width: 100%;
+        font-size: 0.88rem;
+    }
+
+    /* Caja resumen con relleno ajustado para ganar espacio en móvil */
+    .resumen-card {
+        padding: 1.35rem 1.2rem;
+    }
+
+    .resumen-titulo {
+        font-size: 1.15rem;
+        margin-bottom: 1.25rem;
+    }
 }

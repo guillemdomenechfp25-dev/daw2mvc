@@ -2,8 +2,10 @@
 
 <?php $redirect = htmlspecialchars($_GET['redirect'] ?? $_POST['redirect'] ?? ''); ?>
 
-<section class="d-flex justify-content-center pb-5 auth-section-registro">
-    <div class="p-md-5 auth-card">
+<!-- px-3 deja un pequeño margen a izquierda y derecha para que la caja no toque los bordes del móvil (430px) -->
+<section class="d-flex justify-content-center px-3 pb-5 auth-section-registro">
+    <!-- p-4 da relleno interior en móvil; p-md-5 mantiene el relleno grande en ordenador -->
+    <div class="p-4 p-md-5 auth-card">
         <h2 class="text-center text-uppercase fw-bold mb-4">Crear Cuenta</h2>
 
         <?php if (!empty($error)): ?>

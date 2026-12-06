@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="css/carta.css">
 
-<section class="carta-section py-5">
+<section class="carta-section py-4 py-md-5">
     <div class="container-fluid header-container text-center">
 
         <!-- ENCABEZADO -->
@@ -9,8 +9,8 @@
             <p class="subtitulo-carta">Descubre la ingeniería gastronómica de CUPRA</p>
         </div>
 
-        <!-- 1. FILTROS -->
-        <div class="d-flex justify-content-center gap-2 mb-5">
+        <!-- 1. FILTROS: flex-wrap hace que en móvil (430px) los botones bajen a otra línea en vez de salirse de pantalla -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 mb-md-5">
             <a href="index.php?controller=carta&action=index"
                 class="btn-filtro <?= !isset($_GET['categoria']) ? 'activo' : '' ?>">
                 TODO
@@ -32,6 +32,7 @@
             <?php if (isset($_GET['categoria']) && !empty($_GET['categoria'])): ?>
 
                 <!-- CASO A: CATEGORÍA SELECCIONADA -->
+                <!-- destacados-grid pasa de 4 columnas en ordenador a 1 columna en móvil (430px) gracias al CSS -->
                 <div class="destacados-grid">
                     <?php if (!empty($productos) && is_array($productos)): ?>
                         <?php foreach ($productos as $prod): ?>
@@ -77,8 +78,8 @@
                     <?php foreach ($categorias as $cat): ?>
 
                         <!-- Título de la categoría actual -->
-                        <div class="text-start mt-5 mb-4 border-bottom border-secondary pb-2">
-                            <h2 class="text-uppercase text-white fw-bold m-0">
+                        <div class="text-start mt-4 mt-md-5 mb-3 mb-md-4 border-bottom border-secondary pb-2">
+                            <h2 class="text-uppercase text-white fw-bold m-0 fs-4 fs-md-2">
                                 <?= htmlspecialchars($cat->getNombre()) ?>
                             </h2>
                         </div>

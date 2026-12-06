@@ -21,9 +21,9 @@ $categoriaId = (int) $producto->getCategoriaId();
 ?>
 
 <section class="personalizar-page">
-    <div class="container py-4">
+    <div class="container py-3 py-md-4">
 
-        <!-- Enlace volver -->
+        <!-- Enlace volver arriba a la izquierda -->
         <div class="mb-3">
             <?php if ($esModoMenu): ?>
                 <a href="index.php?controller=ofertas&action=configurar&paso=<?= (int) $menuPaso ?>" class="btn-volver">
@@ -43,19 +43,35 @@ $categoriaId = (int) $producto->getCategoriaId();
                 <input type="hidden" name="menu_paso" value="<?= (int) $menuPaso ?>">
             <?php endif; ?>
 
-            <div class="row g-5 align-items-start">
+            <!-- g-3 en móvil para que no haya huecos enormes; g-lg-5 en ordenador -->
+            <div class="row g-3 g-lg-5 align-items-start">
 
                 <!-- COLUMNA IZQUIERDA: IMAGEN + INGREDIENTES -->
-                <div class="col-lg-6">
-                    <div class="producto-imagen-box mb-4">
+                <div class="col-12 col-lg-6">
+                    <!-- Foto del producto -->
+                    <div class="producto-imagen-box mb-3 mb-lg-4">
                         <img src="<?= $imgProducto ?>" alt="<?= htmlspecialchars($producto->getNombre()) ?>"
                             class="img-fluid">
                     </div>
 
+                    <!-- Cabecera móvil: en pantallas pequeñas (d-lg-none) muestra el nombre y precio justo debajo de la foto -->
+                    <div class="producto-cabecera d-lg-none mb-4">
+                        <h1 class="producto-titulo"><?= htmlspecialchars($producto->getNombre()) ?></h1>
+                        <div class="producto-precio-cabecera">
+                            <?php if ($esModoMenu): ?>
+                                Incluido en menú <span class="small text-white-50">(solo se suman extras)</span>
+                            <?php else: ?>
+                                <?= number_format($precioBase, 2, ',', '.') ?> €
+                            <?php endif; ?>
+                        </div>
+                        <p class="producto-descripcion mb-0"><?= htmlspecialchars($producto->getDescripcion()) ?></p>
+                    </div>
+
                     <!-- 1. HAMBURGUESAS: INGREDIENTES INCLUIDOS -->
                     <?php if ($categoriaId === 1 && !empty($ingredientesBase)): ?>
-                        <div class="bloque-ingredientes mb-4" data-modo="burger">
+                        <div class="bloque-ingredientes mb-3 mb-lg-4" data-modo="burger">
                             <h3 class="titulo-seccion-ing">INGREDIENTES INCLUIDOS</h3>
+                            <!-- grid-ingredientes pone 2 columnas en ordenador y 1 columna ancha en móvil (430px) -->
                             <div class="grid-ingredientes">
                                 <?php foreach ($ingredientesBase as $ing): ?>
                                     <?php
@@ -107,12 +123,17 @@ $categoriaId = (int) $producto->getCategoriaId();
                         </div>
                     <?php endif; ?>
 
-                    <!-- 2. COMPLEMENTOS: SALSAS (1ª GRATIS, RESTO EXTRA) -->
-                    <?php if ($categoriaId === 2 && !empty($salsas)): ?>
-                        <div class="bloque-ingredientes mb-4" data-modo="complemento">
-                            <h3 class="titulo-seccion-ing">ELIGE TUS SALSAS (1ª GRATIS)</h3>
+                    <!-- 2. COMPLEMENTOS: INGREDIENTES ASOCIADOS O SALSAS (1ª GRATIS, RESTO EXTRA) -->
+                    <?php
+                    $opcionesComplemento = !empty($ingredientesBase)
+                        ? array_map(fn($i) => (object) $i, $ingredientesBase)
+                        : ($salsas ?? []);
+                    ?>
+                    <?php if ($categoriaId === 2 && !empty($opcionesComplemento)): ?>
+                        <div class="bloque-ingredientes mb-3 mb-lg-4" data-modo="complemento">
+                            <h3 class="titulo-seccion-ing">ELIGE TUS SALSAS / EXTRAS (1ª GRATIS)</h3>
                             <div class="grid-ingredientes">
-                                <?php foreach ($salsas as $salsa): ?>
+                                <?php foreach ($opcionesComplemento as $salsa): ?>
                                     <?php
                                     $salsaId = (int) $salsa->id;
                                     $valorActual = isset($cantidadesGuardadas[$salsaId]) ? (int) $cantidadesGuardadas[$salsaId] : 0;
@@ -141,7 +162,7 @@ $categoriaId = (int) $producto->getCategoriaId();
 
                     <!-- 3. POSTRES (HELADO BORN): HASTA 2 BOLAS INCLUIDAS -->
                     <?php if ($categoriaId === 3 && !empty($ingredientesBase)): ?>
-                        <div class="bloque-ingredientes mb-4" data-modo="postre" data-max-total="2">
+                        <div class="bloque-ingredientes mb-3 mb-lg-4" data-modo="postre" data-max-total="2">
                             <h3 class="titulo-seccion-ing">ELIGE TUS SABORES (MÁX. 2 BOLAS)</h3>
                             <div class="grid-ingredientes">
                                 <?php foreach ($ingredientesBase as $sabor): ?>
@@ -171,9 +192,10 @@ $categoriaId = (int) $producto->getCategoriaId();
                     <?php endif; ?>
                 </div>
 
-                <!-- COLUMNA DERECHA: INFO PRODUCTO + RESUMEN -->
-                <div class="col-lg-6">
-                    <div class="producto-cabecera mb-4">
+                <!-- COLUMNA DERECHA: INFO PRODUCTO (en ordenador) + RESUMEN -->
+                <div class="col-12 col-lg-6">
+                    <!-- Cabecera en ordenador (d-none d-lg-block la oculta en móvil porque ya salió arriba) -->
+                    <div class="producto-cabecera d-none d-lg-block mb-4">
                         <h1 class="producto-titulo"><?= htmlspecialchars($producto->getNombre()) ?></h1>
                         <div class="producto-precio-cabecera">
                             <?php if ($esModoMenu): ?>
@@ -185,7 +207,7 @@ $categoriaId = (int) $producto->getCategoriaId();
                         <p class="producto-descripcion"><?= htmlspecialchars($producto->getDescripcion()) ?></p>
                     </div>
 
-                    <!-- CAJA OSCURA SIN BORDE: RESUMEN DEL PRODUCTO -->
+                    <!-- CAJA OSCURA: RESUMEN DEL PRODUCTO Y BOTÓN AÑADIR -->
                     <div class="resumen-card" id="resumen-producto" data-precio-base="<?= $precioBase ?>">
                         <h2 class="resumen-titulo">RESUMEN DEL PRODUCTO</h2>
 

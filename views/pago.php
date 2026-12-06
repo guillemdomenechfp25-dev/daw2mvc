@@ -9,8 +9,16 @@ foreach ($carrito as $prod) {
     $subtotal += $prod['precio'] * $prod['cantidad'];
 }
 $iva = $subtotal * 0.10;
+
+$descuentoPct = (float) ($_SESSION['descuento'] ?? 0);
+$descuentoImporte = round($subtotal * $descuentoPct, 2);
+if ($descuentoImporte > $subtotal) {
+    $descuentoImporte = $subtotal;
+}
+$codigoDescuento = $_SESSION['codigo_descuento'] ?? '';
+
 $gastosEnvio = (float) ($entrega['gastos_envio'] ?? 0);
-$total = $subtotal + $gastosEnvio;
+$total = max(0, $subtotal - $descuentoImporte + $gastosEnvio);
 ?>
 
 <section class="container-fluid header-container py-5 pago-section">
@@ -151,14 +159,28 @@ $total = $subtotal + $gastosEnvio;
                 <div class="p-4 rounded-2 pago-card">
                     <p class="text-uppercase fw-bold fs-5 text-white mb-4">RESUMEN DEL PEDIDO</p>
 
+                    <?php if ($descuentoImporte > 0): ?>
+                        <div class="alert alert-success py-2 px-3 small mb-3" role="alert">
+                            Código <strong><?= htmlspecialchars($codigoDescuento) ?></strong> aplicado:
+                            10% de descuento.
+                        </div>
+                    <?php endif; ?>
+
                     <div class="d-flex justify-content-between mb-2 opacity-75 small pago-subtotal">
                         <span>Subtotal</span>
                         <span><?= number_format($subtotal, 2, ',', '.') ?> €</span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2 pago-subtotal">
-                        <span>Descuento</span>
-                        <span>-</span>
+                        <span>
+                            Descuento
+                            <?php if ($descuentoImporte > 0): ?>
+                                <small class="text-success">(<?= htmlspecialchars($codigoDescuento) ?> 10%)</small>
+                            <?php endif; ?>
+                        </span>
+                        <span class="<?= $descuentoImporte > 0 ? 'text-success' : '' ?>">
+                            <?= $descuentoImporte > 0 ? '-' . number_format($descuentoImporte, 2, ',', '.') . ' €' : '-' ?>
+                        </span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2 pago-subtotal">
