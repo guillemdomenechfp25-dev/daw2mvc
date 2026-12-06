@@ -15,7 +15,7 @@ $cantidadesGuardadas = $esModoMenu
     : ($itemEditando['cantidades'] ?? []);
 
 $cantidadProductoInicial = $itemEditando['cantidad'] ?? 1;
-$imgProducto = !empty($producto->getImagen()) ? htmlspecialchars($producto->getImagen()) : 'img/home/banner.png';
+$imgProducto = !empty($producto->getImagen()) ? htmlspecialchars($producto->getImagen()) : 'img/home/banner.jpeg';
 $precioBase = (float) $producto->getPrecio();
 $categoriaId = (int) $producto->getCategoriaId();
 ?>

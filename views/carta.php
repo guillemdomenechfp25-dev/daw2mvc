@@ -35,7 +35,7 @@
                 <div class="destacados-grid">
                     <?php if (!empty($productos) && is_array($productos)): ?>
                         <?php foreach ($productos as $prod): ?>
-                            <?php $img = !empty($prod->getImagen()) ? htmlspecialchars($prod->getImagen()) : 'img/home/banner.png'; ?>
+                            <?php $img = !empty($prod->getImagen()) ? htmlspecialchars($prod->getImagen()) : 'img/home/banner.jpeg'; ?>
                             <article class="product-card">
                                 <div class="card-img-wrapper">
                                     <img src="<?= $img ?>" alt="<?= htmlspecialchars($prod->getNombre()) ?>" class="product-img">
@@ -90,7 +90,7 @@
                             foreach ($productos as $prod):
                                 if ($prod->getCategoriaId() == $cat->getId()):
                                     $tieneProductos = true;
-                                    $img = !empty($prod->getImagen()) ? htmlspecialchars($prod->getImagen()) : 'img/home/banner.png';
+                                    $img = !empty($prod->getImagen()) ? htmlspecialchars($prod->getImagen()) : 'img/home/banner.jpeg';
                                     ?>
                                     <article class="product-card">
                                         <div class="card-img-wrapper">

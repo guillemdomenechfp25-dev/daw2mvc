@@ -18,7 +18,12 @@ if (!isset($_GET['controller'])) {
 }
 
 $controllerParam = $_GET['controller'];
-$nombre_controller = $controllerParam . "Controller";
+
+if (!preg_match('/^[a-zA-Z]+$/', $controllerParam)) {
+    showError(404, "Controller no válido");
+}
+
+$nombre_controller = ucfirst($controllerParam) . "Controller";
 $controllerFile = "controllers/" . $nombre_controller . ".php";
 
 if (!file_exists($controllerFile)) {

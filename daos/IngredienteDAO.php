@@ -1,5 +1,5 @@
 <?php
-include_once("config/database.php");
+include_once("config/dataBase.php");
 
 class IngredienteDAO
 {

@@ -89,7 +89,7 @@ $precioTotalActual = (float) $menuCurso['precio_base'] + $extrasAcumulados;
                         $prodId = (int) $prod->getId();
                         $esSeleccionado = $seleccionActual && (int) $seleccionActual['producto_id'] === $prodId;
                         $esPersonalizable = in_array($prodId, $personalizables);
-                        $img = !empty($prod->getImagen()) ? htmlspecialchars($prod->getImagen()) : 'img/home/banner.png';
+                        $img = !empty($prod->getImagen()) ? htmlspecialchars($prod->getImagen()) : 'img/home/banner.jpeg';
                         ?>
                         <article class="product-card <?= $esSeleccionado ? 'menu-card-selected' : '' ?>">
                             <div class="card-img-wrapper">
