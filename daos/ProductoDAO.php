@@ -337,25 +337,29 @@ class ProductoDAO
         $con = DataBase::connect();
         $id = (int) $id;
 
-        $con->begin_transaction();
-        try {
-            // 1. Borra solo el enlace de ingredientes de ESTE producto (los ingredientes siguen existiendo)
-            $stmtRel = $con->prepare("DELETE FROM producto_ingrediente WHERE producto_id = ?");
-            $stmtRel->bind_param("i", $id);
-            $stmtRel->execute();
-            $stmtRel->close();
+        // 1. Comprobar si aparece en algún pedido realizado
+        $stmtCheck = $con->prepare("SELECT COUNT(*) AS total FROM pedido_detalle WHERE producto_id = ?");
+        $stmtCheck->bind_param("i", $id);
+        $stmtCheck->execute();
+        $totalPedidos = (int) ($stmtCheck->get_result()->fetch_assoc()['total'] ?? 0);
+        $stmtCheck->close();
 
-            // 2. Borra el producto (fallará si tiene filas en pedido_detalle)
-            $stmtProd = $con->prepare("DELETE FROM productos WHERE id = ?");
-            $stmtProd->bind_param("i", $id);
-            $ok = $stmtProd->execute();
-            $stmtProd->close();
-
-            $con->commit();
-        } catch (mysqli_sql_exception $e) {
-            $con->rollback();
-            $ok = false;
+        if ($totalPedidos > 0) {
+            $con->close();
+            return false;
         }
+
+        // 2. Borrar el enlace de ingredientes de ESTE producto
+        $stmtRel = $con->prepare("DELETE FROM producto_ingrediente WHERE producto_id = ?");
+        $stmtRel->bind_param("i", $id);
+        $stmtRel->execute();
+        $stmtRel->close();
+
+        // 3. Borrar el producto
+        $stmtProd = $con->prepare("DELETE FROM productos WHERE id = ?");
+        $stmtProd->bind_param("i", $id);
+        $ok = $stmtProd->execute();
+        $stmtProd->close();
 
         $con->close();
         return $ok;

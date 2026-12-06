@@ -197,22 +197,62 @@ $totalInicial = $subtotal + $gastosEnvioInicial;
     const inputsDireccion = bloqueDireccion.querySelectorAll('input');
     const textoEnvio = document.getElementById('texto-envio');
     const textoTotal = document.getElementById('texto-total');
+    const formEntrega = document.querySelector('form[action*="guardarEntrega"]');
 
     function formatearEuros(valor) {
         return valor.toFixed(2).replace('.', ',') + ' €';
     }
 
+    function actualizarVistaEntrega(tipo) {
+        const esDomicilio = tipo === 'domicilio';
+        bloqueDireccion.classList.toggle('d-none', !esDomicilio);
+        bloqueRecogida.classList.toggle('d-none', esDomicilio);
+
+        inputsDireccion.forEach(inp => inp.required = esDomicilio);
+
+        const envio = esDomicilio ? 4.90 : 0.00;
+        textoEnvio.textContent = formatearEuros(envio);
+        textoTotal.textContent = formatearEuros(subtotal + envio);
+    }
+
+    // 1. Recuperar datos guardados de localStorage al cargar la página
+    const datosGuardados = JSON.parse(localStorage.getItem('cupra_datos_entrega') || '{}');
+
+    if (datosGuardados.tipo_entrega) {
+        const radioGuardado = document.querySelector(`input[name="tipo_entrega"][value="${datosGuardados.tipo_entrega}"]`);
+        if (radioGuardado) {
+            radioGuardado.checked = true;
+            actualizarVistaEntrega(datosGuardados.tipo_entrega);
+        }
+    }
+
+    ['nombre_completo', 'direccion_entrega', 'codigo_postal', 'ciudad_entrega', 'telefono'].forEach(campo => {
+        const input = formEntrega.querySelector(`[name="${campo}"]`);
+        if (input && !input.value.trim() && datosGuardados[campo]) {
+            input.value = datosGuardados[campo];
+        }
+    });
+
+    // 2. Guardar en localStorage cuando cambia el tipo de entrega
     radiosEntrega.forEach(radio => {
         radio.addEventListener('change', () => {
-            const esDomicilio = radio.value === 'domicilio';
-            bloqueDireccion.classList.toggle('d-none', !esDomicilio);
-            bloqueRecogida.classList.toggle('d-none', esDomicilio);
-
-            inputsDireccion.forEach(inp => inp.required = esDomicilio);
-
-            const envio = esDomicilio ? 4.90 : 0.00;
-            textoEnvio.textContent = formatearEuros(envio);
-            textoTotal.textContent = formatearEuros(subtotal + envio);
+            actualizarVistaEntrega(radio.value);
+            datosGuardados.tipo_entrega = radio.value;
+            localStorage.setItem('cupra_datos_entrega', JSON.stringify(datosGuardados));
         });
+    });
+
+    // 3. Guardar en localStorage al enviar el formulario
+    formEntrega.addEventListener('submit', () => {
+        const tipoSeleccionado = document.querySelector('input[name="tipo_entrega"]:checked');
+        const nuevosDatos = {
+            tipo_entrega: tipoSeleccionado ? tipoSeleccionado.value : 'domicilio',
+            nombre_completo: formEntrega.querySelector('[name="nombre_completo"]').value.trim(),
+            direccion_entrega: formEntrega.querySelector('[name="direccion_entrega"]').value.trim(),
+            codigo_postal: formEntrega.querySelector('[name="codigo_postal"]').value.trim(),
+            ciudad_entrega: formEntrega.querySelector('[name="ciudad_entrega"]').value.trim(),
+            telefono: formEntrega.querySelector('[name="telefono"]').value.trim()
+        };
+        localStorage.setItem('cupra_datos_entrega', JSON.stringify(nuevosDatos));
     });
 </script>

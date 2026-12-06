@@ -135,6 +135,7 @@ CREATE TABLE menus (
     nombre VARCHAR(150) NOT NULL UNIQUE,
     descripcion TEXT,
     precio DECIMAL(10,2) NOT NULL,
+    imagen VARCHAR(255),
     activo BOOLEAN NOT NULL DEFAULT TRUE,
     CHECK (precio >= 0)
 );
@@ -706,36 +707,22 @@ INSERT INTO alergenos (nombre) VALUES
 -- 16. DATOS: MENUS
 -- =========================================================
 
-INSERT INTO menus (nombre,descripcion,precio) VALUES
-('Experiencia CUPRA','Hamburguesa, complemento, bebida y postre a elegir.',25.90),
-('CUPRA Essential','Hamburguesa, complemento y bebida a elegir.',21.90),
-('Dúo Dinámico','Dos hamburguesas y dos bebidas a elegir.',31.90),
-('Pausa Gourmet','Hamburguesa y bebida a elegir.',17.90),
-('Plan Compartido','Dos hamburguesas, dos complementos y dos bebidas a elegir.',39.90);
+INSERT INTO menus (nombre,descripcion,precio,imagen) VALUES
+('Experiencia CUPRA','Hamburguesa, complemento, postre y bebida a elegir.',25.90,'img/carta/experiencia-cupra.webp'),
+('CUPRA Essential','Hamburguesa, complemento y bebida a elegir.',21.90,'img/carta/cupra-essential.webp'),
+('Plan Compartido','Dos hamburguesas, dos complementos y dos bebidas a elegir.',39.90,'img/carta/plan-compartido.webp');
 
 INSERT INTO menu_categoria (menu_id,categoria_id,cantidad)
 SELECT m.id,c.id,1
 FROM menus m CROSS JOIN categorias c
 WHERE m.nombre='Experiencia CUPRA'
-AND c.nombre IN ('Hamburguesas','Complementos','Bebidas','Postres');
+AND c.nombre IN ('Hamburguesas','Complementos','Postres','Bebidas');
 
 INSERT INTO menu_categoria (menu_id,categoria_id,cantidad)
 SELECT m.id,c.id,1
 FROM menus m CROSS JOIN categorias c
 WHERE m.nombre='CUPRA Essential'
 AND c.nombre IN ('Hamburguesas','Complementos','Bebidas');
-
-INSERT INTO menu_categoria (menu_id,categoria_id,cantidad)
-SELECT m.id,c.id,2
-FROM menus m CROSS JOIN categorias c
-WHERE m.nombre='Dúo Dinámico'
-AND c.nombre IN ('Hamburguesas','Bebidas');
-
-INSERT INTO menu_categoria (menu_id,categoria_id,cantidad)
-SELECT m.id,c.id,1
-FROM menus m CROSS JOIN categorias c
-WHERE m.nombre='Pausa Gourmet'
-AND c.nombre IN ('Hamburguesas','Bebidas');
 
 INSERT INTO menu_categoria (menu_id,categoria_id,cantidad)
 SELECT m.id,c.id,2

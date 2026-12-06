@@ -38,7 +38,6 @@
     </div>
 
     <?php
-    // Variables para el calculo del resumen
     $subtotal = 0;
     if (isset($_SESSION['carrito']) && !empty($_SESSION['carrito'])) {
         foreach ($_SESSION['carrito'] as $prod) {
@@ -55,7 +54,6 @@
             <!-- COLUMNA IZQUIERDA: LISTA DE PRODUCTOS -->
             <div class="col-lg-8">
                 <div class="p-4 carrito-resumen-pedidos">
-                    <!-- CABECERA DE LA TABLA/LISTA -->
                     <div class="row pb-3 mb-3 text-uppercase tuCarrito-header">
                         <div class="col-5">PRODUCTO</div>
                         <div class="col-2 text-center">PRECIO UNIDAD</div>
@@ -64,9 +62,11 @@
                         <div class="col-1"></div>
                     </div>
 
-                    <!-- ELEMENTOS DEL CARRITO -->
                     <?php foreach ($_SESSION['carrito'] as $id => $item): ?>
-                        <?php $totalProducto = $item['precio'] * $item['cantidad']; ?>
+                        <?php
+                        $totalProducto = $item['precio'] * $item['cantidad'];
+                        $esMenu = !empty($item['menu_id']);
+                        ?>
 
                         <div class="row align-items-center py-3 carrito-resumen-linea">
                             <!-- Imagen y Detalle -->
@@ -108,14 +108,17 @@
                                 </span>
                             </div>
 
-                            <!-- Columna exclusiva para la Papelera -->
+                            <!-- Acciones: Eliminar / Editar -->
                             <div class="col-1 d-flex flex-column align-items-center justify-content-center gap-3">
                                 <a href="index.php?controller=carrito&action=eliminar&id=<?= urlencode($id) ?>"
                                     title="Eliminar producto">
                                     <img src="img/carrito/icono basura.svg" alt="Eliminar producto"
                                         class="carrito-icono-basura">
                                 </a>
-                                <?php if (in_array((int) $item['producto_id'], $idsPersonalizables)): ?>
+                                <?php if ($esMenu): ?>
+                                    <a href="index.php?controller=ofertas&action=iniciar&clave=<?= urlencode($id) ?>"
+                                        class="btn-edit" title="Modificar menú">&#9881;</a>
+                                <?php elseif (in_array((int) $item['producto_id'], $idsPersonalizables)): ?>
                                     <a href="index.php?controller=carrito&action=personalizar&id=<?= (int) $item['producto_id'] ?>&clave=<?= urlencode($id) ?>"
                                         class="btn-edit" title="Personalizar / Editar">&#9881;</a>
                                 <?php endif; ?>
@@ -125,10 +128,12 @@
 
                 </div>
 
-                <!-- BOTÓN INFERIOR IZQUIERDO -->
-                <div class="mt-4">
+                <div class="mt-4 d-flex flex-wrap gap-3">
                     <a href="index.php?controller=carta&action=index" class="px-3 py-2 carrito-boton-volver-carta">
                         ← VOLVER A LA CARTA
+                    </a>
+                    <a href="index.php?controller=ofertas&action=index" class="px-3 py-2 carrito-boton-volver-carta">
+                        VER OFERTAS Y MENÚS
                     </a>
                 </div>
             </div>
@@ -183,7 +188,6 @@
             </div>
         </div>
     <?php else: ?>
-        <!-- Si el carrito esta vacio o se vacia -->
         <div class="text-center py-5">
             <p class="carrito-vacio-texto">El carrito está vacío.</p>
             <a href="index.php?controller=carta&action=index" class="btn btn-volver-carta">Volver a la

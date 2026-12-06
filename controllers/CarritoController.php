@@ -1,6 +1,7 @@
 <?php
 include_once("daos/ProductoDAO.php");
 include_once("daos/PedidoDAO.php");
+include_once("controllers/OfertasController.php");
 
 class CarritoController
 {
@@ -42,7 +43,6 @@ class CarritoController
             }
         }
 
-        // Una vez guardado en la sesión, volvemos a la carta
         header("Location: index.php?controller=carta&action=index");
         exit;
     }
@@ -51,6 +51,7 @@ class CarritoController
     {
         $id = (int) ($_GET['id'] ?? 0);
         $claveEditando = $_GET['clave'] ?? '';
+        $menuPaso = isset($_GET['menu_paso']) && $_GET['menu_paso'] !== '' ? (int) $_GET['menu_paso'] : null;
         $producto = ProductoDAO::getById($id);
 
         if (!$producto) {
@@ -69,6 +70,7 @@ class CarritoController
     {
         $id = (int) ($_POST['producto_id'] ?? 0);
         $claveAnterior = $_POST['clave_editando'] ?? '';
+        $menuPaso = isset($_POST['menu_paso']) && $_POST['menu_paso'] !== '' ? (int) $_POST['menu_paso'] : null;
         $producto = ProductoDAO::getById($id);
 
         if (!$producto) {
@@ -85,7 +87,8 @@ class CarritoController
             $baseMap[(int) $b['id']] = (int) $b['cantidad'];
         }
 
-        $precioFinal = (float) $producto->getPrecio();
+        $precioBase = (float) $producto->getPrecio();
+        $precioFinal = $precioBase;
         $resumen = [];
         $salsasGratisRestantes = ($categoriaId === 2) ? 1 : 0;
         $esModificado = false;
@@ -141,6 +144,34 @@ class CarritoController
             }
         }
 
+        // SI VIENE DE UN MENÚ EN CONFIGURACIÓN
+        if ($menuPaso !== null && isset($_SESSION['menu_en_curso']['pasos'][$menuPaso])) {
+            $precioExtra = max(0, $precioFinal - $precioBase);
+
+            $_SESSION['menu_en_curso']['selecciones'][$menuPaso] = [
+                'producto_id' => $producto->getId(),
+                'categoria_id' => $categoriaId,
+                'nombre' => $producto->getNombre() . ($esModificado ? " (Editado)" : ""),
+                'imagen' => $producto->getImagen(),
+                'precio_extra' => $precioExtra,
+                'ingredientes' => implode(' - ', $resumen),
+                'cantidades' => $cantidades,
+                'es_modificado' => $esModificado
+            ];
+
+            $siguientePaso = OfertasController::buscarSiguientePasoIncompleto($_SESSION['menu_en_curso'], $menuPaso);
+
+            if ($siguientePaso !== null) {
+                header("Location: index.php?controller=ofertas&action=configurar&paso=" . $siguientePaso);
+                exit;
+            }
+
+            OfertasController::finalizarMenuEnCarrito();
+            header("Location: index.php?controller=carrito&action=index");
+            exit;
+        }
+
+        // FLUJO NORMAL DE CARTA
         $claveNueva = $esModificado ? ($id . '_' . md5(json_encode($cantidades))) : ($id . '_base');
 
         if (!isset($_SESSION['carrito'])) {

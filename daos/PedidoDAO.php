@@ -6,90 +6,119 @@ class PedidoDAO
     public static function crearPedido($usuarioId, $carrito, $entrega, $metodoPago)
     {
         $con = DataBase::connect();
-        $con->begin_transaction();
 
-        try {
-            $subtotal = 0;
-            foreach ($carrito as $item) {
-                $subtotal += $item['precio'] * $item['cantidad'];
-            }
+        $subtotal = 0;
+        foreach ($carrito as $item) {
+            $subtotal += $item['precio'] * $item['cantidad'];
+        }
 
-            $descuento = 0.00;
-            $gastosEnvio = (float) ($entrega['gastos_envio'] ?? 0);
-            $total = $subtotal - $descuento + $gastosEnvio;
+        $descuento = 0.00;
+        $gastosEnvio = (float) ($entrega['gastos_envio'] ?? 0);
+        $total = $subtotal - $descuento + $gastosEnvio;
 
-            $estado = 'confirmado';
-            $estadoPago = ($metodoPago === 'tarjeta') ? 'pagado' : 'pendiente';
-            $tipoEntrega = $entrega['tipo_entrega'] ?? 'domicilio';
-            $direccionEntrega = $entrega['direccion_entrega'] ?? '';
-            $ciudadEntrega = $entrega['ciudad_entrega'] ?? '';
-            $codigoPostal = $entrega['codigo_postal'] ?? '';
+        $estado = 'confirmado';
+        $estadoPago = ($metodoPago === 'tarjeta') ? 'pagado' : 'pendiente';
+        $tipoEntrega = $entrega['tipo_entrega'] ?? 'domicilio';
+        $direccionEntrega = $entrega['direccion_entrega'] ?? '';
+        $ciudadEntrega = $entrega['ciudad_entrega'] ?? '';
+        $codigoPostal = $entrega['codigo_postal'] ?? '';
 
-            // 1. Insertar cabecera en pedidos
-            $sqlPedido = "INSERT INTO pedidos 
-                (usuario_id, estado, subtotal, descuento, gastos_envio, total, metodo_pago, estado_pago, tipo_entrega, direccion_entrega, ciudad_entrega, codigo_postal)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        // 1. Insertar cabecera en pedidos
+        $sqlPedido = "INSERT INTO pedidos 
+            (usuario_id, estado, subtotal, descuento, gastos_envio, total, metodo_pago, estado_pago, tipo_entrega, direccion_entrega, ciudad_entrega, codigo_postal)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-            $stmtPedido = $con->prepare($sqlPedido);
-            $stmtPedido->bind_param(
-                "isddddssssss",
-                $usuarioId,
-                $estado,
-                $subtotal,
-                $descuento,
-                $gastosEnvio,
-                $total,
-                $metodoPago,
-                $estadoPago,
-                $tipoEntrega,
-                $direccionEntrega,
-                $ciudadEntrega,
-                $codigoPostal
-            );
-            $stmtPedido->execute();
-            $pedidoId = $con->insert_id;
-            $stmtPedido->close();
+        $stmtPedido = $con->prepare($sqlPedido);
+        $stmtPedido->bind_param(
+            "isddddssssss",
+            $usuarioId,
+            $estado,
+            $subtotal,
+            $descuento,
+            $gastosEnvio,
+            $total,
+            $metodoPago,
+            $estadoPago,
+            $tipoEntrega,
+            $direccionEntrega,
+            $ciudadEntrega,
+            $codigoPostal
+        );
+        $okPedido = $stmtPedido->execute();
+        $pedidoId = $okPedido ? $con->insert_id : null;
+        $stmtPedido->close();
 
-            // 2. Insertar cada línea en pedido_detalle
-            $sqlDetalle = "INSERT INTO pedido_detalle 
-                (pedido_id, producto_id, nombre_producto, precio_unitario, cantidad, subtotal)
-                VALUES (?, ?, ?, ?, ?, ?)";
-
-            $stmtDetalle = $con->prepare($sqlDetalle);
-
-            foreach ($carrito as $item) {
-                $productoId = (int) $item['producto_id'];
-                $nombreProducto = $item['nombre'];
-                if (!empty($item['ingredientes'])) {
-                    $nombreProducto .= " (" . $item['ingredientes'] . ")";
-                }
-                $precioUnitario = (float) $item['precio'];
-                $cantidad = (int) $item['cantidad'];
-                $subtotalLinea = $precioUnitario * $cantidad;
-
-                $stmtDetalle->bind_param(
-                    "iisdid",
-                    $pedidoId,
-                    $productoId,
-                    $nombreProducto,
-                    $precioUnitario,
-                    $cantidad,
-                    $subtotalLinea
-                );
-                $stmtDetalle->execute();
-            }
-
-            $stmtDetalle->close();
-
-            $con->commit();
-            $con->close();
-
-            return $pedidoId;
-        } catch (Exception $e) {
-            $con->rollback();
+        if (!$pedidoId) {
             $con->close();
             return null;
         }
+
+        // 2. Insertar cada línea en pedido_detalle (producto suelto o menú)
+        $sqlDetalle = "INSERT INTO pedido_detalle 
+            (pedido_id, producto_id, menu_id, nombre_producto, precio_unitario, cantidad, subtotal)
+            VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmtDetalle = $con->prepare($sqlDetalle);
+
+        $sqlMenuDetalle = "INSERT INTO pedido_menu_detalle
+            (pedido_detalle_id, producto_id, categoria_id, nombre_producto, precio_extra)
+            VALUES (?, ?, ?, ?, ?)";
+        $stmtMenuDetalle = $con->prepare($sqlMenuDetalle);
+
+        foreach ($carrito as $item) {
+            $esMenu = !empty($item['menu_id']);
+            $productoId = $esMenu ? null : (int) $item['producto_id'];
+            $menuId = $esMenu ? (int) $item['menu_id'] : null;
+
+            $nombreProducto = $item['nombre'];
+            if (!empty($item['ingredientes'])) {
+                $nombreProducto .= " (" . $item['ingredientes'] . ")";
+            }
+            $precioUnitario = (float) $item['precio'];
+            $cantidad = (int) $item['cantidad'];
+            $subtotalLinea = $precioUnitario * $cantidad;
+
+            $stmtDetalle->bind_param(
+                "iiisdid",
+                $pedidoId,
+                $productoId,
+                $menuId,
+                $nombreProducto,
+                $precioUnitario,
+                $cantidad,
+                $subtotalLinea
+            );
+            $stmtDetalle->execute();
+            $pedidoDetalleId = $con->insert_id;
+
+            // Si es un menú, guardar sus productos elegidos en pedido_menu_detalle
+            if ($esMenu && !empty($item['selecciones'])) {
+                foreach ($item['selecciones'] as $sel) {
+                    $selProdId = (int) $sel['producto_id'];
+                    $selCatId = (int) $sel['categoria_id'];
+                    $selNombre = $sel['nombre'];
+                    if (!empty($sel['ingredientes'])) {
+                        $selNombre .= " [" . $sel['ingredientes'] . "]";
+                    }
+                    $selExtra = (float) ($sel['precio_extra'] ?? 0);
+
+                    $stmtMenuDetalle->bind_param(
+                        "iiisd",
+                        $pedidoDetalleId,
+                        $selProdId,
+                        $selCatId,
+                        $selNombre,
+                        $selExtra
+                    );
+                    $stmtMenuDetalle->execute();
+                }
+            }
+        }
+
+        $stmtMenuDetalle->close();
+        $stmtDetalle->close();
+        $con->close();
+
+        return $pedidoId;
     }
 
     public static function getByUsuarioId($usuarioId)
@@ -124,7 +153,6 @@ class PedidoDAO
         return $pedidos;
     }
 
-    // JSON
     public static function getAllJson()
     {
         $con = DataBase::connect();
@@ -176,28 +204,28 @@ class PedidoDAO
     public static function eliminarJson($id)
     {
         $con = DataBase::connect();
-        $con->begin_transaction();
+        $id = (int) $id;
 
-        try {
-            $id = (int) $id;
+        $stmtMenuDet = $con->prepare(
+            "DELETE pmd FROM pedido_menu_detalle pmd
+             INNER JOIN pedido_detalle pd ON pd.id = pmd.pedido_detalle_id
+             WHERE pd.pedido_id = ?"
+        );
+        $stmtMenuDet->bind_param("i", $id);
+        $stmtMenuDet->execute();
+        $stmtMenuDet->close();
 
-            $stmtDet = $con->prepare("DELETE FROM pedido_detalle WHERE pedido_id = ?");
-            $stmtDet->bind_param("i", $id);
-            $stmtDet->execute();
-            $stmtDet->close();
+        $stmtDet = $con->prepare("DELETE FROM pedido_detalle WHERE pedido_id = ?");
+        $stmtDet->bind_param("i", $id);
+        $stmtDet->execute();
+        $stmtDet->close();
 
-            $stmtPed = $con->prepare("DELETE FROM pedidos WHERE id = ?");
-            $stmtPed->bind_param("i", $id);
-            $stmtPed->execute();
-            $stmtPed->close();
+        $stmtPed = $con->prepare("DELETE FROM pedidos WHERE id = ?");
+        $stmtPed->bind_param("i", $id);
+        $ok = $stmtPed->execute();
+        $stmtPed->close();
 
-            $con->commit();
-            $con->close();
-            return true;
-        } catch (Exception $e) {
-            $con->rollback();
-            $con->close();
-            return false;
-        }
+        $con->close();
+        return $ok;
     }
 }

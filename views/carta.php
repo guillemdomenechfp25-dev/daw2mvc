@@ -135,3 +135,27 @@
 
     </div>
 </section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(window.location.search);
+        const catActual = params.get("categoria");
+
+        if (catActual !== null) {
+            sessionStorage.setItem("cupra_carta_categoria", catActual);
+        } else if (sessionStorage.getItem("cupra_carta_categoria")) {
+            const catGuardada = sessionStorage.getItem("cupra_carta_categoria");
+            if (catGuardada !== "") {
+                window.location.replace("index.php?controller=carta&action=index&categoria=" + encodeURIComponent(catGuardada));
+            }
+        }
+
+        document.querySelectorAll(".btn-filtro").forEach(btn => {
+            if (btn.textContent.trim().toUpperCase() === "TODO") {
+                btn.addEventListener("click", () => {
+                    sessionStorage.removeItem("cupra_carta_categoria");
+                });
+            }
+        });
+    });
+</script>

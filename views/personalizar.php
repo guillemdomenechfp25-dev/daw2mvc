@@ -1,8 +1,19 @@
 <link rel="stylesheet" href="css/personalizar.css">
 
 <?php
-$itemEditando = (!empty($claveEditando) && isset($_SESSION['carrito'][$claveEditando])) ? $_SESSION['carrito'][$claveEditando] : null;
-$cantidadesGuardadas = $itemEditando['cantidades'] ?? [];
+$esModoMenu = ($menuPaso !== null && isset($_SESSION['menu_en_curso']['pasos'][$menuPaso]));
+$seleccionMenuPrevia = ($esModoMenu && isset($_SESSION['menu_en_curso']['selecciones'][$menuPaso]) && (int) $_SESSION['menu_en_curso']['selecciones'][$menuPaso]['producto_id'] === (int) $producto->getId())
+    ? $_SESSION['menu_en_curso']['selecciones'][$menuPaso]
+    : null;
+
+$itemEditando = (!$esModoMenu && !empty($claveEditando) && isset($_SESSION['carrito'][$claveEditando]))
+    ? $_SESSION['carrito'][$claveEditando]
+    : null;
+
+$cantidadesGuardadas = $esModoMenu
+    ? ($seleccionMenuPrevia['cantidades'] ?? [])
+    : ($itemEditando['cantidades'] ?? []);
+
 $cantidadProductoInicial = $itemEditando['cantidad'] ?? 1;
 $imgProducto = !empty($producto->getImagen()) ? htmlspecialchars($producto->getImagen()) : 'img/home/banner.png';
 $precioBase = (float) $producto->getPrecio();
@@ -14,14 +25,23 @@ $categoriaId = (int) $producto->getCategoriaId();
 
         <!-- Enlace volver -->
         <div class="mb-3">
-            <a href="index.php?controller=carta&action=index" class="btn-volver">
-                &larr; VOLVER A LA CARTA
-            </a>
+            <?php if ($esModoMenu): ?>
+                <a href="index.php?controller=ofertas&action=configurar&paso=<?= (int) $menuPaso ?>" class="btn-volver">
+                    &larr; VOLVER AL MENÚ
+                </a>
+            <?php else: ?>
+                <a href="index.php?controller=carta&action=index" class="btn-volver">
+                    &larr; VOLVER A LA CARTA
+                </a>
+            <?php endif; ?>
         </div>
 
         <form action="index.php?controller=carrito&action=guardarPersonalizacion" method="POST" id="form-personalizar">
             <input type="hidden" name="producto_id" value="<?= $producto->getId() ?>">
             <input type="hidden" name="clave_editando" value="<?= htmlspecialchars($claveEditando ?? '') ?>">
+            <?php if ($esModoMenu): ?>
+                <input type="hidden" name="menu_paso" value="<?= (int) $menuPaso ?>">
+            <?php endif; ?>
 
             <div class="row g-5 align-items-start">
 
@@ -44,21 +64,22 @@ $categoriaId = (int) $producto->getCategoriaId();
                                     $obligatorio = (int) $ing['obligatorio'] === 1;
 
                                     if ($ingId >= 1 && $ingId <= 8) {
-                                        // Pan: fijo en su cantidad base (2 tapas)
                                         $minPermitido = $cantBase;
                                         $maxPermitido = $cantBase;
                                     } elseif ($obligatorio) {
-                                        // Carne / proteína: mínimo su base (1, 2 o 3) y máx 4
                                         $minPermitido = $cantBase;
                                         $maxPermitido = max($cantBase, 4);
                                     } else {
-                                        // Resto: se pueden quitar a 0 y subir hasta 4
                                         $minPermitido = 0;
                                         $maxPermitido = max($cantBase, 4);
                                     }
 
-                                    $valorActual = isset($cantidadesGuardadas[$ingId]) ? (int) $cantidadesGuardadas[$ingId] : $cantBase;
                                     $esFijo = ($minPermitido === $maxPermitido);
+                                    if ($esFijo) {
+                                        continue;
+                                    }
+
+                                    $valorActual = isset($cantidadesGuardadas[$ingId]) ? (int) $cantidadesGuardadas[$ingId] : $cantBase;
                                     ?>
                                     <div class="ing-pill ingrediente-item" data-id="<?= $ingId ?>"
                                         data-nombre="<?= htmlspecialchars($ing['nombre']) ?>" data-base="<?= $cantBase ?>"
@@ -68,21 +89,17 @@ $categoriaId = (int) $producto->getCategoriaId();
                                         <div class="ing-info">
                                             <span class="ing-nombre"><?= htmlspecialchars($ing['nombre']) ?></span>
                                             <span class="ing-subtexto">
-                                                <?php if ($esFijo): ?>
-                                                    Incluido (fijo)
-                                                <?php else: ?>
-                                                    <?= $minPermitido > 0 ? 'Mín. ' . $minPermitido : 'Opcional' ?> · Extra
-                                                    +<?= number_format($ing['precio_extra'], 2, ',', '.') ?> €
-                                                <?php endif; ?>
+                                                <?= $minPermitido > 0 ? 'Mín. ' . $minPermitido : 'Opcional' ?> · Extra
+                                                +<?= number_format($ing['precio_extra'], 2, ',', '.') ?> €
                                             </span>
                                         </div>
 
                                         <div class="ing-controles">
-                                            <button type="button" class="btn-qty btn-ing-menos" <?= $esFijo ? 'disabled style="opacity:0.3; cursor:not-allowed;"' : '' ?>>-</button>
+                                            <button type="button" class="btn-qty btn-ing-menos">-</button>
                                             <input type="number" name="cantidades[<?= $ingId ?>]" value="<?= $valorActual ?>"
                                                 min="<?= $minPermitido ?>" max="<?= $maxPermitido ?>" readonly
                                                 class="input-qty input-cantidad-ing">
-                                            <button type="button" class="btn-qty btn-ing-mas" <?= $esFijo ? 'disabled style="opacity:0.3; cursor:not-allowed;"' : '' ?>>+</button>
+                                            <button type="button" class="btn-qty btn-ing-mas">+</button>
                                         </div>
                                     </div>
                                 <?php endforeach; ?>
@@ -158,7 +175,13 @@ $categoriaId = (int) $producto->getCategoriaId();
                 <div class="col-lg-6">
                     <div class="producto-cabecera mb-4">
                         <h1 class="producto-titulo"><?= htmlspecialchars($producto->getNombre()) ?></h1>
-                        <div class="producto-precio-cabecera"><?= number_format($precioBase, 2, ',', '.') ?> €</div>
+                        <div class="producto-precio-cabecera">
+                            <?php if ($esModoMenu): ?>
+                                Incluido en menú <span class="small text-white-50">(solo se suman extras)</span>
+                            <?php else: ?>
+                                <?= number_format($precioBase, 2, ',', '.') ?> €
+                            <?php endif; ?>
+                        </div>
                         <p class="producto-descripcion"><?= htmlspecialchars($producto->getDescripcion()) ?></p>
                     </div>
 
@@ -196,22 +219,29 @@ $categoriaId = (int) $producto->getCategoriaId();
                         <hr class="resumen-separador">
 
                         <div class="resumen-linea resumen-total-linea">
-                            <span>Total</span>
+                            <span>Total producto</span>
                             <span id="precio-total"><?= number_format($precioBase, 2, ',', '.') ?> €</span>
                         </div>
 
-                        <!-- SELECTOR UNIDADES DEL PRODUCTO -->
-                        <div class="producto-cantidad-bar mt-4 mb-3">
-                            <button type="button" class="btn-prod-qty" id="btn-prod-menos">-</button>
-                            <input type="number" name="cantidad_producto" id="cantidad-producto"
-                                value="<?= (int) $cantidadProductoInicial ?>" min="1" max="20" readonly
-                                class="input-prod-qty">
-                            <button type="button" class="btn-prod-qty" id="btn-prod-mas">+</button>
-                        </div>
+                        <?php if ($esModoMenu): ?>
+                            <input type="hidden" name="cantidad_producto" value="1">
+                            <button type="submit" class="btn-anadir-carrito mt-4">
+                                GUARDAR Y CONTINUAR MENÚ
+                            </button>
+                        <?php else: ?>
+                            <!-- SELECTOR UNIDADES DEL PRODUCTO -->
+                            <div class="producto-cantidad-bar mt-4 mb-3">
+                                <button type="button" class="btn-prod-qty" id="btn-prod-menos">-</button>
+                                <input type="number" name="cantidad_producto" id="cantidad-producto"
+                                    value="<?= (int) $cantidadProductoInicial ?>" min="1" max="20" readonly
+                                    class="input-prod-qty">
+                                <button type="button" class="btn-prod-qty" id="btn-prod-mas">+</button>
+                            </div>
 
-                        <button type="submit" class="btn-anadir-carrito">
-                            AÑADIR AL CARRITO
-                        </button>
+                            <button type="submit" class="btn-anadir-carrito">
+                                AÑADIR AL CARRITO
+                            </button>
+                        <?php endif; ?>
                     </div>
                 </div>
 

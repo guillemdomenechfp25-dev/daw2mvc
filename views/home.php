@@ -11,7 +11,7 @@
 <body>
     <section class="banner-container">
         <a href="#" class="banner-link">
-            <img src="img/home/banner.png" alt="Foto Banner" class="banner-img">
+            <img src="img/home/banner.jpeg" alt="Foto Banner" class="banner-img">
         </a>
 
         <div class="banner-content">
